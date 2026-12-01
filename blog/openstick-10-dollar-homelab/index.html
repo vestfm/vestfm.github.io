@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>A $10 USB Stick Runs 10 Self-Hosted Services — Selfhost Stack</title><meta name="description" content="An OpenStick costs $10 and has 512 MB of RAM. Here is what actually runs on it, where it breaks, and when a $5 VPS is the better buy."><link rel="canonical" href="https://vestfm.github.io/blog/openstick-10-dollar-homelab/"><meta name="keywords" content="openstick homelab, cheap homelab, openstick, self hosting on a budget, msm8916"><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:type" content="article"><meta property="og:title" content="A $10 USB Stick Runs 10 Self-Hosted Services — Selfhost Stack"><meta property="og:description" content="An OpenStick costs $10 and has 512 MB of RAM. Here is what actually runs on it, where it breaks, and when a $5 VPS is the better buy."><meta property="og:url" content="https://vestfm.github.io/blog/openstick-10-dollar-homelab/"><meta property="og:image" content="https://vestfm.github.io/og-default.png"><meta property="og:site_name" content="Selfhost Stack"><meta property="og:locale" content="en_US"><meta property="article:published_time" content="2026-12-01T00:00:00.000Z"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A $10 USB Stick Runs 10 Self-Hosted Services — Selfhost Stack"><meta name="twitter:description" content="An OpenStick costs $10 and has 512 MB of RAM. Here is what actually runs on it, where it breaks, and when a $5 VPS is the better buy."><meta name="twitter:image" content="https://vestfm.github.io/og-default.png"><link rel="alternate" type="application/rss+xml" title="Selfhost Stack" href="https://vestfm.github.io/rss.xml"><link rel="sitemap" type="application/xml" href="https://vestfm.github.io/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Selfhost Stack","url":"https://vestfm.github.io/","potentialAction":{"@type":"SearchAction","target":"https://vestfm.github.io/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A $10 USB Stick Runs 10 Self-Hosted Services — Selfhost Stack","description":"An OpenStick costs $10 and has 512 MB of RAM. Here is what actually runs on it, where it breaks, and when a $5 VPS is the better buy.","image":"https://vestfm.github.io/og-default.png","datePublished":"2026-12-01T00:00:00.000Z","dateModified":"2026-12-01T00:00:00.000Z","author":{"@type":"Person","name":"Your Name"},"publisher":{"@type":"Organization","name":"Selfhost Stack"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://vestfm.github.io/blog/openstick-10-dollar-homelab/"},"keywords":"openstick homelab, cheap homelab, openstick, self hosting on a budget, msm8916"}</script><style>:root{--fg: #1a1a1a;--fg-muted: #666;--bg: #fff;--border: #e5e5e5;--accent: #185fa5;--code-bg: #f6f6f6;--max: 720px}@media(prefers-color-scheme:dark){:root{--fg: #e8e8e8;--fg-muted: #999;--bg: #16161a;--border: #2c2c32;--accent: #7fb3e3;--code-bg: #1f1f25}}*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,system-ui,sans-serif;font-size:17px;line-height:1.75;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body{margin:0}.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}.site-header{border-bottom:1px solid var(--border);padding:18px 0;margin-bottom:48px}.site-header .wrap{display:flex;justify-content:space-between;align-items:center;max-width:960px}.brand{font-weight:600;font-size:17px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.site-header nav{display:flex;gap:20px}.site-header nav a{color:var(--fg-muted);text-decoration:none;font-size:14px}.site-header nav a:hover{color:var(--fg)}main{min-height:60vh;padding-bottom:80px}h1{font-size:34px;line-height:1.25;letter-spacing:-.025em;margin:0 0 18px;font-weight:600}h2{font-size:23px;line-height:1.35;margin:44px 0 14px;letter-spacing:-.015em;font-weight:600}h3{font-size:18px;margin:30px 0 10px;font-weight:600}p{margin:0 0 20px}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{text-decoration-color:currentColor}ul,ol{padding-left:22px;margin:0 0 18px}li{margin-bottom:6px}blockquote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--border);color:var(--fg-muted)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--code-bg);padding:2px 5px;border-radius:3px}pre{background:var(--code-bg);padding:16px;border-radius:6px;overflow-x:auto;margin:0 0 20px}pre code{background:none;padding:0}img{max-width:100%;height:auto;border-radius:4px}hr{border:none;border-top:1px solid var(--border);margin:40px 0}table{width:100%;border-collapse:collapse;margin:28px 0;font-size:15px;line-height:1.5}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}th{font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--fg-muted);background:var(--code-bg)}tr:last-child td{border-bottom:none}tbody tr:hover{background:var(--code-bg)}@media(max-width:620px){table{font-size:13px}th,td{padding:8px 9px}}.site-footer{border-top:1px solid var(--border);padding:32px 0;margin-top:72px;color:var(--fg-muted);font-size:13px}.site-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:960px}.site-footer p{margin:0}.stat-sep{margin:0 6px;color:var(--border)}.site-footer nav{display:flex;gap:18px}.site-footer nav a{color:var(--fg-muted);text-decoration:none}.site-footer nav a:hover{color:var(--fg)}.post-meta{color:var(--fg-muted);font-size:13px;margin-bottom:32px}.post-list{list-style:none;padding:0}.post-list li{padding:18px 0;border-bottom:1px solid var(--border)}.post-list h2{margin:0 0 4px;font-size:18px}.post-list a{text-decoration:none;color:var(--fg)}.post-list a:hover{color:var(--accent)}.post-list p{margin:0;color:var(--fg-muted);font-size:14px}
+.breadcrumb[data-astro-cid-7jjqptxk]{font-size:13px;color:var(--fg-muted);margin-bottom:20px}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{color:var(--fg-muted);text-decoration:none}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{color:var(--accent)}.breadcrumb[data-astro-cid-7jjqptxk] span[data-astro-cid-7jjqptxk]{margin:0 4px}.post-head[data-astro-cid-7jjqptxk]{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.pill[data-astro-cid-7jjqptxk]{display:inline-block;font-size:12px;font-weight:500;padding:3px 11px;border-radius:100px;background:var(--code-bg);color:var(--fg-muted);border:1px solid var(--border)}.meta-sep[data-astro-cid-7jjqptxk]{font-size:13px;color:var(--fg-muted);display:flex;align-items:center;gap:8px}.dot[data-astro-cid-7jjqptxk]{color:var(--border)}.toc[data-astro-cid-7jjqptxk]{margin:34px 0 44px;padding:22px 26px;background:var(--code-bg);border-radius:8px;border:1px solid var(--border)}.toc-title[data-astro-cid-7jjqptxk]{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);margin:0 0 14px}.toc[data-astro-cid-7jjqptxk] ol[data-astro-cid-7jjqptxk]{margin:0;padding-left:18px;font-size:15px;line-height:1.95}.toc[data-astro-cid-7jjqptxk] li[data-astro-cid-7jjqptxk]{margin:0}.toc[data-astro-cid-7jjqptxk] li[data-astro-cid-7jjqptxk].sub{margin-left:16px;font-size:14px}.toc[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{color:var(--fg);text-decoration:none}.toc[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{color:var(--accent)}.author-card[data-astro-cid-7jjqptxk]{display:flex;gap:18px;margin-top:68px;padding-top:34px;border-top:1px solid var(--border)}.avatar[data-astro-cid-7jjqptxk]{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600}.author-body[data-astro-cid-7jjqptxk] strong[data-astro-cid-7jjqptxk]{font-size:15px}.author-body[data-astro-cid-7jjqptxk] p[data-astro-cid-7jjqptxk]{margin:7px 0 0;font-size:14px;line-height:1.65;color:var(--fg-muted)}.related[data-astro-cid-7jjqptxk]{margin-top:64px;padding-top:32px;border-top:1px solid var(--border)}.related[data-astro-cid-7jjqptxk] h2[data-astro-cid-7jjqptxk]{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-muted)}
+</style></head> <body> <header class="site-header"> <div class="wrap"> <a href="/" class="brand">Selfhost Stack</a> <nav> <a href="/blog/">Articles</a> <a href="/about/">About</a> <a href="/rss.xml">RSS</a> </nav> </div> </header> <main class="wrap">  <nav class="breadcrumb" aria-label="Breadcrumb" data-astro-cid-7jjqptxk> <a href="/" data-astro-cid-7jjqptxk>Home</a> <span data-astro-cid-7jjqptxk>/</span> <a href="/blog/" data-astro-cid-7jjqptxk>Articles</a> <span data-astro-cid-7jjqptxk>/</span> <span data-astro-cid-7jjqptxk>Hardware</span> </nav> <article data-astro-cid-7jjqptxk> <div class="post-head" data-astro-cid-7jjqptxk> <span class="pill" data-astro-cid-7jjqptxk>Hardware</span> <span class="meta-sep" data-astro-cid-7jjqptxk> <time datetime="2026-12-01T00:00:00.000Z" data-astro-cid-7jjqptxk> December 1, 2026 </time> <span class="dot" data-astro-cid-7jjqptxk>·</span> 7 min read
+</span> </div> <h1 data-astro-cid-7jjqptxk>A $10 USB Stick Runs 10 Self-Hosted Services</h1> <nav class="toc" aria-label="Table of contents" data-astro-cid-7jjqptxk> <p class="toc-title" data-astro-cid-7jjqptxk>On this page</p> <ol data-astro-cid-7jjqptxk> <li class data-astro-cid-7jjqptxk> <a href="#what-10-buys" data-astro-cid-7jjqptxk>What $10 buys</a> </li><li class data-astro-cid-7jjqptxk> <a href="#what-actually-runs-on-it" data-astro-cid-7jjqptxk>What actually runs on it</a> </li><li class data-astro-cid-7jjqptxk> <a href="#the-part-the-write-up-undersells" data-astro-cid-7jjqptxk>The part the write-up undersells</a> </li><li class data-astro-cid-7jjqptxk> <a href="#where-it-breaks" data-astro-cid-7jjqptxk>Where it breaks</a> </li><li class data-astro-cid-7jjqptxk> <a href="#cost-comparison-over-three-years" data-astro-cid-7jjqptxk>Cost comparison over three years</a> </li><li class data-astro-cid-7jjqptxk> <a href="#who-should-buy-one" data-astro-cid-7jjqptxk>Who should buy one</a> </li><li class data-astro-cid-7jjqptxk> <a href="#where-the-write-up-is-most-useful" data-astro-cid-7jjqptxk>Where the write-up is most useful</a> </li><li class data-astro-cid-7jjqptxk> <a href="#frequently-asked-questions" data-astro-cid-7jjqptxk>Frequently asked questions</a> </li> </ol> </nav> <div class="prose" data-astro-cid-7jjqptxk> <p>Ten dollars buys a USB stick with four ARM cores, 512 MB of RAM, and a 4G modem. Someone put ten self-hosted services on one. This article breaks down what that actually looks like, where the limits are, and whether it makes sense for you.</p>
+<p>The service list and memory figures below come from a <a href="https://blog.bosscher.ch/posts/openstick/">published write-up by Bosscher</a> (November 2026). The cost analysis and buying advice are mine.</p>
+<h2 id="what-10-buys">What $10 buys</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>$10 including shipping</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>512 MB (~450 MB usable)</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>4× ARM Cortex-A53 @ 1 GHz</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>4 GB eMMC</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Wi-Fi 4 (150 Mbit/s), 4G modem, GPS</td>
+</tr>
+<tr>
+<td>Cooling</td>
+<td>Passive — completely silent</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Roughly 1–2 W</td>
+</tr>
+</tbody>
+</table>
+<p>These are USB cellular dongles — the kind sold as “4G LTE sticks” — based on Qualcomm’s MSM8916 (Snapdragon 410). The community-mainline project got Linux running on them, which turned a disposable dongle into a real server.</p>
+<p>Three details matter more than the specs:</p>
+<p><strong>Passive cooling means zero noise.</strong> No fan, no whine. For a device sitting in a bedroom this is worth more than the CPU speed.</p>
+<p><strong>1–2 W average draw.</strong> Running 24/7 for a year costs about $2 in electricity at $0.15/kWh. A Raspberry Pi 5 draws 3–7 W; an old desktop, 50 W+.</p>
+<p><strong>It has a 4G modem and GPS.</strong> You can put it somewhere with no Wi-Fi and it still has connectivity. Almost no other $10 device does this.</p>
+<h2 id="what-actually-runs-on-it">What actually runs on it</h2>
+<p>The write-up lists ten services, all containerised under Podman on Debian. Memory figures are the author’s measurements:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>What it does</th>
+<th>RAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AdGuard Home</strong></td>
+<td>DNS-level ad and tracker blocking</td>
+<td>40 MB</td>
+</tr>
+<tr>
+<td><strong>Zeroclaw</strong></td>
+<td>AI agent reachable over Telegram</td>
+<td>64 MB</td>
+</tr>
+<tr>
+<td><strong>Fusion RSS</strong></td>
+<td>Feed reader, Feedly replacement</td>
+<td>22 MB</td>
+</tr>
+<tr>
+<td><strong>Beszel</strong></td>
+<td>Server monitoring with alerts</td>
+<td>20 MB</td>
+</tr>
+<tr>
+<td><strong>Cloudflare Tunnel</strong></td>
+<td>Public access without opening ports</td>
+<td>8–20 MB</td>
+</tr>
+<tr>
+<td><strong>Shiori</strong></td>
+<td>Bookmark manager with archiving</td>
+<td>10–20 MB</td>
+</tr>
+<tr>
+<td><strong>Gatus</strong></td>
+<td>Uptime monitoring for services</td>
+<td>10 MB</td>
+</tr>
+<tr>
+<td><strong>Dozzle</strong></td>
+<td>Container log viewer</td>
+<td>~10 MB</td>
+</tr>
+<tr>
+<td><strong>Diun</strong></td>
+<td>Notifies when images have updates</td>
+<td>9 MB</td>
+</tr>
+<tr>
+<td><strong>CastSponsorSkip</strong></td>
+<td>Skips sponsors in YouTube casting</td>
+<td>5–10 MB</td>
+</tr>
+</tbody>
+</table>
+<p>That totals roughly <strong>200 MB</strong> — under half of the 450 MB available.</p>
+<p>Two of these are worth calling out because they change what the device is for.</p>
+<p><strong>AdGuard Home blocks 60% of DNS queries</strong> after loading a few blocklists. That is not an exaggeration of the threat model: smart TVs phone home constantly, and a DNS filter is the cheapest way to stop it. Running it on a $10 stick that draws 1 W is a better deal than a $60 Pi.</p>
+<p><strong>Zeroclaw gives the device a natural-language interface over Telegram.</strong> The author gave it shell access and asks it things like “anything in the logs I should care about?” — which means monitoring a server from a phone with no VPN, no SSH client, and no port forwarding.</p>
+<h2 id="the-part-the-write-up-undersells">The part the write-up undersells</h2>
+<blockquote>
+<p>“The installation process is a bit involved.”</p>
+</blockquote>
+<p>That is doing a lot of work. These dongles do not ship with a bootable Linux image. Getting Debian on one involves:</p>
+<ul>
+<li>Opening the plastic shell</li>
+<li>Entering Qualcomm’s EDL (Emergency Download) mode, usually by shorting test points</li>
+<li>Flashing a bootloader via <code>edl.py</code> or <code>lk2nd</code></li>
+<li>Then flashing the rootfs and hoping the specific modem variant matches</li>
+</ul>
+<p>Different batches of the same model ship with different flash chips and modem firmware. Instructions that work for one buyer fail for the next.</p>
+<p><strong>Budget an evening, not twenty minutes.</strong> If that sounds like fun, this is a great project. If it sounds like a chore, buy a Pi.</p>
+<h2 id="where-it-breaks">Where it breaks</h2>
+<p>512 MB is the hard constraint, and it decides everything:</p>
+<p><strong>It cannot run a database you care about.</strong> PostgreSQL alone wants 100 MB idle and much more under load. You would be swapping to eMMC, which has limited write endurance.</p>
+<p><strong>It cannot transcode video.</strong> No hardware encoder, and four A53 cores at 1 GHz will not software-decode 1080p in real time.</p>
+<p><strong>It cannot serve meaningful traffic.</strong> The 150 Mbit/s Wi-Fi is the ceiling, and the CPU saturates well before that with TLS termination.</p>
+<p><strong>It cannot be your only backup target.</strong> 4 GB of eMMC, shared with the OS.</p>
+<p>What it <em>can</em> do is exactly what the list above shows: lightweight always-on services that mostly idle. DNS filtering, uptime checks, feed reading, bookmark archiving, container monitoring. These are the services that justify a dedicated box and are also the ones that need almost nothing.</p>
+<h2 id="cost-comparison-over-three-years">Cost comparison over three years</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Upfront</th>
+<th>3-year total</th>
+<th>Noise</th>
+<th>Public IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenStick</strong></td>
+<td>$10</td>
+<td><strong>~$16</strong> (incl. power)</td>
+<td>Silent</td>
+<td>No — needs a tunnel</td>
+</tr>
+<tr>
+<td>Raspberry Pi 5 (4 GB)</td>
+<td>$80</td>
+<td>~$125 (incl. power, SD, PSU)</td>
+<td>Silent</td>
+<td>No — needs a tunnel</td>
+</tr>
+<tr>
+<td>Old Android phone</td>
+<td>$0</td>
+<td>~$9 (power)</td>
+<td>Silent</td>
+<td>No</td>
+</tr>
+<tr>
+<td>$5/mo VPS</td>
+<td>$0</td>
+<td><strong>$180</strong></td>
+<td>N/A</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>$2.5/mo VPS (annual)</td>
+<td>$0</td>
+<td>$90</td>
+<td>N/A</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The OpenStick wins on cost by a wide margin — three years for the price of three months of VPS. But the comparison is not as clean as it looks:</p>
+<p><strong>A VPS includes a public IPv4 and 99.9% uptime.</strong> The OpenStick has neither. You need Cloudflare Tunnel for public access (which the author runs, at 8–20 MB), and your uptime is your home power and Wi-Fi.</p>
+<p><strong>A VPS has no hardware failure risk you have to fix.</strong> When the eMMC on a $10 stick wears out — and it will, eventually — you reflash or replace. When a VPS dies, you open a ticket.</p>
+<p><strong>The old phone you already own is competitive.</strong> A retired Android phone has 2–4 GB of RAM, a faster CPU, and a battery that acts as a UPS. Termux plus a Linux container gets you most of the way there for $0. The OpenStick’s advantage is the 4G modem and the form factor, not the compute.</p>
+<h2 id="who-should-buy-one">Who should buy one</h2>
+<p><strong>Buy it if:</strong></p>
+<ul>
+<li>You want a silent, 1 W DNS filter and uptime monitor</li>
+<li>You enjoy hardware hacking — the EDL flashing is the point, not the obstacle</li>
+<li>You want a server with built-in 4G for a location without broadband</li>
+<li>You are comfortable with Podman or Docker and Debian</li>
+</ul>
+<p><strong>Skip it if:</strong></p>
+<ul>
+<li>You need a public IP without a tunnel</li>
+<li>You want to run anything with a database</li>
+<li>You expect it to work first try</li>
+<li>Your time is worth more than the $50 you save versus a Pi</li>
+</ul>
+<h2 id="where-the-write-up-is-most-useful">Where the write-up is most useful</h2>
+<p>Not as a buying guide — as a demonstration of how little hardware self-hosting actually needs.</p>
+<p>The services on that list are the ones people run on $20/month cloud instances without thinking about it. DNS filtering, uptime monitoring, feed reading: none of these need a modern CPU or 4 GB of RAM. They need to be always on, and that is the only requirement.</p>
+<p>If you are paying for a VPS to run AdGuard Home and Uptime Kuma, a $10 stick — or the phone in your drawer — does the same job for the price of the electricity.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>Where do you buy an OpenStick?</strong>
+Search “MSM8916” or “OpenStick” on AliExpress or Taobao. They are sold as 4G LTE USB dongles, usually $8–15. Look for models listed as compatible with the msm8916-mainline project before buying — not all variants are supported.</p>
+<p><strong>Does it need a SIM card?</strong>
+No, unless you want the 4G modem. Wi-Fi works standalone, and most people run them on Wi-Fi only. The modem is the reason to choose this over a Pi.</p>
+<p><strong>Can it run Docker instead of Podman?</strong>
+Yes. Podman is the author’s choice because it is daemonless, which matters on a device with 512 MB. Docker’s daemon adds roughly 30–50 MB of overhead — noticeable here, irrelevant on a normal server.</p>
+<p><strong>How long does the eMMC last?</strong>
+Depends entirely on write volume. With logs on tmpfs and containers on a read-mostly root, several years is realistic. If you run a database with heavy writes, months.</p>
+<p><strong>Is 512 MB really enough?</strong>
+For the service list above, yes — 200 MB used, 250 MB headroom for page cache. For anything with a JVM, a database, or video processing, no.</p> </div> <div class="author-card" data-astro-cid-7jjqptxk> <div class="avatar" aria-hidden="true" data-astro-cid-7jjqptxk>S</div> <div class="author-body" data-astro-cid-7jjqptxk> <strong data-astro-cid-7jjqptxk>Selfhost Stack</strong> <p data-astro-cid-7jjqptxk>
+Every guide here is written after running the service for at least two
+          weeks on hardware under €100. If a command in this article did not work
+          on your setup, <a href="/contact/" data-astro-cid-7jjqptxk>send the error</a> — it usually
+          identifies the cause immediately.
+</p> </div> </div> </article>  </main> <footer class="site-footer"> <div class="wrap"> <p>
+&copy; 2026 Selfhost Stack <span id="busuanzi_container_site_pv" style="display:none"> <span class="stat-sep">·</span> <span id="busuanzi_value_site_pv">0</span> views
+</span> </p> <nav> <a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy/">Privacy</a> </nav> </div> </footer> <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> </body> </html>  
