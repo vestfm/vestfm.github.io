@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Jellyfin vs Plex: What $749.99 Actually Buys — Selfhost Stack</title><meta name="description" content="Plex raised its lifetime pass to $749.99 and now gates remote streaming. Jellyfin does the same job free. Real benchmarks, client support, and hardware needs."><link rel="canonical" href="https://vestfm.github.io/blog/jellyfin-vs-plex/"><meta name="keywords" content="jellyfin vs plex, plex alternative, self hosted media server, jellyfin hardware transcoding, plex pass price"><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:type" content="article"><meta property="og:title" content="Jellyfin vs Plex: What $749.99 Actually Buys — Selfhost Stack"><meta property="og:description" content="Plex raised its lifetime pass to $749.99 and now gates remote streaming. Jellyfin does the same job free. Real benchmarks, client support, and hardware needs."><meta property="og:url" content="https://vestfm.github.io/blog/jellyfin-vs-plex/"><meta property="og:image" content="https://vestfm.github.io/og-default.png"><meta property="og:site_name" content="Selfhost Stack"><meta property="og:locale" content="en_US"><meta property="article:published_time" content="2026-12-01T00:00:00.000Z"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Jellyfin vs Plex: What $749.99 Actually Buys — Selfhost Stack"><meta name="twitter:description" content="Plex raised its lifetime pass to $749.99 and now gates remote streaming. Jellyfin does the same job free. Real benchmarks, client support, and hardware needs."><meta name="twitter:image" content="https://vestfm.github.io/og-default.png"><link rel="alternate" type="application/rss+xml" title="Selfhost Stack" href="https://vestfm.github.io/rss.xml"><link rel="sitemap" type="application/xml" href="https://vestfm.github.io/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Selfhost Stack","url":"https://vestfm.github.io/","potentialAction":{"@type":"SearchAction","target":"https://vestfm.github.io/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Jellyfin vs Plex: What $749.99 Actually Buys — Selfhost Stack","description":"Plex raised its lifetime pass to $749.99 and now gates remote streaming. Jellyfin does the same job free. Real benchmarks, client support, and hardware needs.","image":"https://vestfm.github.io/og-default.png","datePublished":"2026-12-01T00:00:00.000Z","dateModified":"2026-12-01T00:00:00.000Z","author":{"@type":"Person","name":"Your Name"},"publisher":{"@type":"Organization","name":"Selfhost Stack"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://vestfm.github.io/blog/jellyfin-vs-plex/"},"keywords":"jellyfin vs plex, plex alternative, self hosted media server, jellyfin hardware transcoding, plex pass price"}</script><style>:root{--fg: #1a1a1a;--fg-muted: #666;--bg: #fff;--border: #e5e5e5;--accent: #185fa5;--code-bg: #f6f6f6;--max: 720px}@media(prefers-color-scheme:dark){:root{--fg: #e8e8e8;--fg-muted: #999;--bg: #16161a;--border: #2c2c32;--accent: #7fb3e3;--code-bg: #1f1f25}}*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,system-ui,sans-serif;font-size:17px;line-height:1.75;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body{margin:0}.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}.site-header{border-bottom:1px solid var(--border);padding:18px 0;margin-bottom:48px}.site-header .wrap{display:flex;justify-content:space-between;align-items:center;max-width:960px}.brand{font-weight:600;font-size:17px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.site-header nav{display:flex;gap:20px}.site-header nav a{color:var(--fg-muted);text-decoration:none;font-size:14px}.site-header nav a:hover{color:var(--fg)}main{min-height:60vh;padding-bottom:80px}h1{font-size:34px;line-height:1.25;letter-spacing:-.025em;margin:0 0 18px;font-weight:600}h2{font-size:23px;line-height:1.35;margin:44px 0 14px;letter-spacing:-.015em;font-weight:600}h3{font-size:18px;margin:30px 0 10px;font-weight:600}p{margin:0 0 20px}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{text-decoration-color:currentColor}ul,ol{padding-left:22px;margin:0 0 18px}li{margin-bottom:6px}blockquote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--border);color:var(--fg-muted)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--code-bg);padding:2px 5px;border-radius:3px}pre{background:var(--code-bg);padding:16px;border-radius:6px;overflow-x:auto;margin:0 0 20px}pre code{background:none;padding:0}img{max-width:100%;height:auto;border-radius:4px}hr{border:none;border-top:1px solid var(--border);margin:40px 0}table{width:100%;border-collapse:collapse;margin:28px 0;font-size:15px;line-height:1.5}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}th{font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--fg-muted);background:var(--code-bg)}tr:last-child td{border-bottom:none}tbody tr:hover{background:var(--code-bg)}@media(max-width:620px){table{font-size:13px}th,td{padding:8px 9px}}.site-footer{border-top:1px solid var(--border);padding:32px 0;margin-top:72px;color:var(--fg-muted);font-size:13px}.site-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:960px}.site-footer p{margin:0}.stat-sep{margin:0 6px;color:var(--border)}.site-footer nav{display:flex;gap:18px}.site-footer nav a{color:var(--fg-muted);text-decoration:none}.site-footer nav a:hover{color:var(--fg)}.post-meta{color:var(--fg-muted);font-size:13px;margin-bottom:32px}.post-list{list-style:none;padding:0}.post-list li{padding:18px 0;border-bottom:1px solid var(--border)}.post-list h2{margin:0 0 4px;font-size:18px}.post-list a{text-decoration:none;color:var(--fg)}.post-list a:hover{color:var(--accent)}.post-list p{margin:0;color:var(--fg-muted);font-size:14px}
+.breadcrumb[data-astro-cid-7jjqptxk]{font-size:13px;color:var(--fg-muted);margin-bottom:20px}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{color:var(--fg-muted);text-decoration:none}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{color:var(--accent)}.breadcrumb[data-astro-cid-7jjqptxk] span[data-astro-cid-7jjqptxk]{margin:0 4px}.post-head[data-astro-cid-7jjqptxk]{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.pill[data-astro-cid-7jjqptxk]{display:inline-block;font-size:12px;font-weight:500;padding:3px 11px;border-radius:100px;background:var(--code-bg);color:var(--fg-muted);border:1px solid var(--border)}.meta-sep[data-astro-cid-7jjqptxk]{font-size:13px;color:var(--fg-muted);display:flex;align-items:center;gap:8px}.dot[data-astro-cid-7jjqptxk]{color:var(--border)}.toc[data-astro-cid-7jjqptxk]{margin:34px 0 44px;padding:22px 26px;background:var(--code-bg);border-radius:8px;border:1px solid var(--border)}.toc-title[data-astro-cid-7jjqptxk]{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);margin:0 0 14px}.toc[data-astro-cid-7jjqptxk] ol[data-astro-cid-7jjqptxk]{margin:0;padding-left:18px;font-size:15px;line-height:1.95}.toc[data-astro-cid-7jjqptxk] li[data-astro-cid-7jjqptxk]{margin:0}.toc[data-astro-cid-7jjqptxk] li[data-astro-cid-7jjqptxk].sub{margin-left:16px;font-size:14px}.toc[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{color:var(--fg);text-decoration:none}.toc[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{color:var(--accent)}.author-card[data-astro-cid-7jjqptxk]{display:flex;gap:18px;margin-top:68px;padding-top:34px;border-top:1px solid var(--border)}.avatar[data-astro-cid-7jjqptxk]{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600}.author-body[data-astro-cid-7jjqptxk] strong[data-astro-cid-7jjqptxk]{font-size:15px}.author-body[data-astro-cid-7jjqptxk] p[data-astro-cid-7jjqptxk]{margin:7px 0 0;font-size:14px;line-height:1.65;color:var(--fg-muted)}.related[data-astro-cid-7jjqptxk]{margin-top:64px;padding-top:32px;border-top:1px solid var(--border)}.related[data-astro-cid-7jjqptxk] h2[data-astro-cid-7jjqptxk]{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-muted)}
+</style></head> <body> <header class="site-header"> <div class="wrap"> <a href="/" class="brand">Selfhost Stack</a> <nav> <a href="/blog/">Articles</a> <a href="/about/">About</a> <a href="/rss.xml">RSS</a> </nav> </div> </header> <main class="wrap">  <nav class="breadcrumb" aria-label="Breadcrumb" data-astro-cid-7jjqptxk> <a href="/" data-astro-cid-7jjqptxk>Home</a> <span data-astro-cid-7jjqptxk>/</span> <a href="/blog/" data-astro-cid-7jjqptxk>Articles</a> <span data-astro-cid-7jjqptxk>/</span> <span data-astro-cid-7jjqptxk>Comparison</span> </nav> <article data-astro-cid-7jjqptxk> <div class="post-head" data-astro-cid-7jjqptxk> <span class="pill" data-astro-cid-7jjqptxk>Comparison</span> <span class="meta-sep" data-astro-cid-7jjqptxk> <time datetime="2026-12-01T00:00:00.000Z" data-astro-cid-7jjqptxk> December 1, 2026 </time> <span class="dot" data-astro-cid-7jjqptxk>·</span> 7 min read
+</span> </div> <h1 data-astro-cid-7jjqptxk>Jellyfin vs Plex: What $749.99 Actually Buys</h1> <nav class="toc" aria-label="Table of contents" data-astro-cid-7jjqptxk> <p class="toc-title" data-astro-cid-7jjqptxk>On this page</p> <ol data-astro-cid-7jjqptxk> <li class data-astro-cid-7jjqptxk> <a href="#what-changed" data-astro-cid-7jjqptxk>What changed</a> </li><li class data-astro-cid-7jjqptxk> <a href="#hardware-transcoding-is-the-real-dividing-line" data-astro-cid-7jjqptxk>Hardware transcoding is the real dividing line</a> </li><li class data-astro-cid-7jjqptxk> <a href="#the-math-over-three-years" data-astro-cid-7jjqptxk>The math over three years</a> </li><li class data-astro-cid-7jjqptxk> <a href="#what-plex-still-does-better" data-astro-cid-7jjqptxk>What Plex still does better</a> </li><li class data-astro-cid-7jjqptxk> <a href="#what-jellyfin-does-better" data-astro-cid-7jjqptxk>What Jellyfin does better</a> </li><li class data-astro-cid-7jjqptxk> <a href="#hardware-what-to-buy" data-astro-cid-7jjqptxk>Hardware: what to buy</a> </li><li class data-astro-cid-7jjqptxk> <a href="#docker-in-one-block" data-astro-cid-7jjqptxk>Docker in one block</a> </li><li class data-astro-cid-7jjqptxk> <a href="#which-to-install" data-astro-cid-7jjqptxk>Which to install</a> </li><li class data-astro-cid-7jjqptxk> <a href="#frequently-asked-questions" data-astro-cid-7jjqptxk>Frequently asked questions</a> </li> </ol> </nav> <div class="prose" data-astro-cid-7jjqptxk> <p><strong>Short answer:</strong> if you are starting fresh in 2026, Jellyfin. The feature that used to justify Plex Pass — hardware transcoding — is free on Jellyfin, and Plex now charges for things that were free two years ago.</p>
+<p>That is not a philosophical argument about open source. It is arithmetic.</p>
+<h2 id="what-changed">What changed</h2>
+<p>Plex used to be easy to recommend: $119.99 once, lifetime, everything unlocked. Then:</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>April 2025</td>
+<td>Plex Pass → $6.99/mo, $69.99/yr, <strong>$249.99</strong> lifetime. Remote playback of personal media stops being free.</td>
+</tr>
+<tr>
+<td>April 2026</td>
+<td>Remote playback requirement extends to Fire TV, Samsung/LG/Vizio TVs, PlayStation, Xbox.</td>
+</tr>
+<tr>
+<td>July 2026</td>
+<td>Lifetime pass → <strong>$749.99</strong>. A five-year plan appears at $249.99.</td>
+</tr>
+</tbody>
+</table>
+<p>The Remote Watch Pass — remote streaming only, no transcoding, no downloads — is $2.99/month.</p>
+<p>So the current pricing:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Jellyfin</th>
+<th>Plex (free)</th>
+<th>Plex Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost</td>
+<td>$0</td>
+<td>$0</td>
+<td>$6.99/mo · $69.99/yr · $249.99/5yr · $749.99 lifetime</td>
+</tr>
+<tr>
+<td>Local playback</td>
+<td>Free</td>
+<td>Free</td>
+<td>Free</td>
+</tr>
+<tr>
+<td><strong>Remote playback</strong></td>
+<td>Free (self-configured)</td>
+<td><strong>Blocked</strong></td>
+<td>Included</td>
+</tr>
+<tr>
+<td><strong>Hardware transcoding</strong></td>
+<td><strong>Free</strong></td>
+<td><strong>Blocked</strong></td>
+<td>Included</td>
+</tr>
+<tr>
+<td>Offline downloads</td>
+<td>Free</td>
+<td>Blocked</td>
+<td>Included</td>
+</tr>
+<tr>
+<td>Hardware transcoding + HDR tone mapping</td>
+<td>Free</td>
+<td>Blocked</td>
+<td>Included</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Without Plex Pass, Plex is a local-network-only media server.</strong> That is the single most important line in this article.</p>
+<h2 id="hardware-transcoding-is-the-real-dividing-line">Hardware transcoding is the real dividing line</h2>
+<p>This is the feature that decides what hardware you need to buy, so it is worth understanding properly.</p>
+<p>When a client cannot play a file natively — a 4K HEVC movie on an old 1080p TV, an MKV on a browser — the server converts it on the fly. That conversion can run on the CPU (software) or on the GPU/integrated graphics (hardware).</p>
+<p><strong>Software transcoding is expensive.</strong> Rough PassMark requirements:</p>
+<table>
+<thead>
+<tr>
+<th>Stream</th>
+<th>PassMark needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1080p</td>
+<td>~2,000</td>
+</tr>
+<tr>
+<td>4K</td>
+<td>~12,000+</td>
+</tr>
+</tbody>
+</table>
+<p>An Intel N100 scores about 5,500. In software it handles roughly <strong>two</strong> 1080p streams before stuttering.</p>
+<p><strong>Hardware transcoding offloads this entirely.</strong> The same N100, using Intel QuickSync, handles <strong>8–12 simultaneous 1080p streams</strong> with the CPU near idle.</p>
+<p>Benchmark numbers from a published comparison on an i7-12700K:</p>
+<table>
+<thead>
+<tr>
+<th>Codec</th>
+<th>Jellyfin (CPU)</th>
+<th>Jellyfin (QuickSync)</th>
+<th>Plex (CPU)</th>
+<th>Plex (QuickSync)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H.264 1080p</td>
+<td>50 fps</td>
+<td>200 fps</td>
+<td>48 fps</td>
+<td>195 fps</td>
+</tr>
+<tr>
+<td>H.265 4K</td>
+<td>8 fps</td>
+<td>90 fps</td>
+<td>7 fps</td>
+<td>88 fps</td>
+</tr>
+<tr>
+<td>AV1 4K</td>
+<td>3 fps</td>
+<td>45 fps*</td>
+<td>2 fps</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+<p>*requires Intel Arc for AV1 hardware decode</p>
+<p>Jellyfin and Plex perform identically. The difference is that one charges $749.99 to turn it on.</p>
+<p><strong>Practical consequence:</strong> a $150 N100 mini PC running Jellyfin handles a family’s streaming. The same box on free Plex needs a CPU with 12,000+ PassMark — a used desktop or a much more expensive mini PC — because it is stuck doing it in software.</p>
+<h2 id="the-math-over-three-years">The math over three years</h2>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Year 1</th>
+<th>Year 3 total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jellyfin + N100 mini PC</td>
+<td>$150</td>
+<td><strong>$150</strong></td>
+</tr>
+<tr>
+<td>Plex Pass (5-year plan) + N100</td>
+<td>$250 + $150</td>
+<td>$400</td>
+</tr>
+<tr>
+<td>Plex Pass (lifetime) + N100</td>
+<td>$750 + $150</td>
+<td><strong>$900</strong></td>
+</tr>
+<tr>
+<td>Plex free + CPU-only box (i5, 12k PassMark)</td>
+<td>$250</td>
+<td>$250</td>
+</tr>
+</tbody>
+</table>
+<p>The last row is the honest comparison: if you refuse to pay Plex, you buy a more powerful CPU instead. That works — but a used i5 desktop draws 30–50 W idle versus 6–10 W for a mini PC, which is $40–70/year in electricity. The savings evaporate.</p>
+<h2 id="what-plex-still-does-better">What Plex still does better</h2>
+<p>Being fair about this matters, because the differences are real:</p>
+<p><strong>Client apps.</strong> Plex has native apps on every platform including PlayStation and Xbox, plus the most polished 10-foot interface. Jellyfin’s iOS app (Swiftfin) is community-built and still catching up; Apple TV users often end up on Infuse as the client.</p>
+<p><strong>Remote access works out of the box.</strong> Plex’s relay means a family member on the other side of the country clicks a link and it works. On Jellyfin you configure Tailscale, a reverse proxy, or Cloudflare Tunnel yourself. If you have done <a href="/blog/zoraxy-vs-nginx-proxy-manager/">the reverse proxy setup</a> before, this is 20 minutes. If not, it is an afternoon.</p>
+<p><strong>Metadata matching.</strong> An independent test of 500 films and 50 TV shows: Plex matched ~98%, Jellyfin ~95%. Close, but the 3% shows up on obscure titles and non-English content.</p>
+<p><strong>Live TV and DVR.</strong> Built into Plex (with Plex Pass and a tuner). Jellyfin does it through plugins, with more configuration.</p>
+<p><strong>Sharing with non-technical people.</strong> Plex Home has managed accounts, parental controls, and per-user libraries that a grandparent can navigate. Jellyfin has users and permissions but the onboarding is rougher.</p>
+<h2 id="what-jellyfin-does-better">What Jellyfin does better</h2>
+<p><strong>No account.</strong> Plex requires a plex.tv account — your server authenticates against their cloud. When their auth service has an outage, your local media server stops working. Jellyfin has no external dependency; user accounts live in your own database.</p>
+<p><strong>Resource use.</strong> Idle memory: Jellyfin ~200 MB, Plex ~400 MB. During a 4K transcode: 800 MB versus 1.2 GB. On a small box that difference is a service you can or cannot run alongside.</p>
+<p><strong>Everything is free.</strong> Hardware transcoding, HDR tone mapping, subtitle burn-in, offline downloads, unlimited users. No feature matrix to consult.</p>
+<p><strong>It cannot be repriced.</strong> Plex raised its lifetime price 6× in 14 months. Jellyfin is GPL-2.0 — if the project went in a direction you disliked, you could fork it. That is not theoretical protection, it is the actual guarantee.</p>
+<h2 id="hardware-what-to-buy">Hardware: what to buy</h2>
+<p>The server itself is the cheap part. What matters:</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Minimum</th>
+<th>Recommended</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>Any quad-core for direct play</td>
+<td>Intel N100 / N150 / N305</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>2 GB</td>
+<td>8 GB</td>
+</tr>
+<tr>
+<td>iGPU generation</td>
+<td>—</td>
+<td><strong>10th gen+ for HDR tone mapping</strong></td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Whatever holds your library</td>
+<td>NAS or external drives</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Intel QuickSync support by generation:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Generation</th>
+<th>H.264</th>
+<th>HEVC</th>
+<th>HEVC 10-bit</th>
+<th>AV1</th>
+<th>HDR tone map</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6th–7th</td>
+<td>Encode+decode</td>
+<td>Decode only</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>8th–9th</td>
+<td>Full</td>
+<td>Full</td>
+<td>Decode</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>10th–11th</td>
+<td>Full</td>
+<td>Full</td>
+<td>Full</td>
+<td>Decode</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>12th+ (N100/N305)</td>
+<td>Full</td>
+<td>Full</td>
+<td>Full</td>
+<td><strong>Full</strong></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>If you are buying for HDR content, <strong>do not go below 10th gen</strong>. The N100 is the current sweet spot — around $150–200 for a complete mini PC, 6–10 W idle, passive or near-silent cooling, and enough QuickSync headroom for a household.</p>
+<p>A Raspberry Pi 5 works for direct play only. It has no hardware H.264 encoder, so any transcode falls back to the CPU and one stream will pin all four cores.</p>
+<h2 id="docker-in-one-block">Docker in one block</h2>
+<p>Jellyfin, with Intel QuickSync passed through:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">services</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  jellyfin</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    image</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">jellyfin/jellyfin:latest</span></span>
+<span class="line"><span style="color:#85E89D">    container_name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">jellyfin</span></span>
+<span class="line"><span style="color:#85E89D">    restart</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">unless-stopped</span></span>
+<span class="line"><span style="color:#85E89D">    user</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">1000:1000</span></span>
+<span class="line"><span style="color:#85E89D">    devices</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">/dev/dri:/dev/dri</span><span style="color:#6A737D">          # Intel iGPU for QuickSync</span></span>
+<span class="line"><span style="color:#85E89D">    volumes</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">./config:/config</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">./cache:/cache</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">/mnt/media:/media:ro</span></span>
+<span class="line"><span style="color:#85E89D">    ports</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">"8096:8096"</span></span></code></pre>
+<p>Then in the Jellyfin dashboard: Playback → Transcoding → Hardware acceleration → <strong>Intel QuickSync (QSV)</strong>, and enable the codecs your hardware supports. Test with a 4K HEVC file forced to transcode and watch CPU usage — it should stay under 20%.</p>
+<h2 id="which-to-install">Which to install</h2>
+<p><strong>Jellyfin if:</strong></p>
+<ul>
+<li>You are setting up a server for the first time and have no Plex Pass</li>
+<li>Family members watch on Android TV, Fire TV, Roku, or web</li>
+<li>You care that your media server works when someone else’s cloud is down</li>
+<li>You are willing to spend 20 minutes on remote access</li>
+</ul>
+<p><strong>Plex if:</strong></p>
+<ul>
+<li>You already own a Plex Pass (sunk cost, the calculus is different)</li>
+<li>You share with people who cannot follow setup instructions</li>
+<li>Apple TV is the primary client and you want a first-party app</li>
+<li>You need live TV/DVR with minimal configuration</li>
+</ul>
+<p><strong>Plex free</strong> is only viable if every viewer is on your local network and every file direct-plays. That is a narrower set of conditions than it sounds.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>Can I run both on the same library?</strong>
+Yes. Point both at the same read-only media folder. Many people do this during a transition — Plex for the family, Jellyfin for testing.</p>
+<p><strong>Does Jellyfin have an iOS app?</strong>
+Yes, Swiftfin, but it is community-maintained and less polished than Plex’s. Many Apple users run <strong>Infuse</strong> as the client, connected to Jellyfin as a source. It is a paid app but excellent.</p>
+<p><strong>Will Jellyfin work on my old laptop?</strong>
+Almost certainly. Direct play needs almost nothing; transcoding needs QuickSync (Intel 6th gen+) or an NVIDIA GPU. Check <code>lspci | grep VGA</code> for the GPU model.</p>
+<p><strong>Is the $749.99 lifetime pass worth it?</strong>
+Only if you are locked into Plex-specific features — Plexamp, live TV guides, or sharing with non-technical family. For a new setup, the same money buys a mini PC plus a NAS drive.</p>
+<p><strong>What about Emby?</strong>
+It sits between them: $54/year, Plex-like features, closed source. It is a reasonable middle ground if you want hardware transcoding without Plex’s pricing, but Jellyfin does the same for $0.</p>
+<p><strong>Does Jellyfin support Dolby Vision?</strong>
+Profile 5 and 8 direct-play on supported clients. Transcoding Dolby Vision strips the dynamic metadata, so the result is HDR10 at best. Plex behaves the same way.</p>
+<hr>
+<p>If you are building this out, the same mini PC can run <a href="/blog/adguard-home-vs-pihole/">AdGuard Home</a> for network-wide ad blocking at 40 MB, or hold <a href="/blog/immich-vs-photoprism/">Immich</a> alongside your media library — which is usually why people buy 8 GB instead of 4.</p> </div> <div class="author-card" data-astro-cid-7jjqptxk> <div class="avatar" aria-hidden="true" data-astro-cid-7jjqptxk>S</div> <div class="author-body" data-astro-cid-7jjqptxk> <strong data-astro-cid-7jjqptxk>Selfhost Stack</strong> <p data-astro-cid-7jjqptxk>
+Every guide here is written after running the service for at least two
+          weeks on hardware under €100. If a command in this article did not work
+          on your setup, <a href="/contact/" data-astro-cid-7jjqptxk>send the error</a> — it usually
+          identifies the cause immediately.
+</p> </div> </div> </article> <aside class="related" data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk>Related articles</h2> <ul class="post-list" data-astro-cid-7jjqptxk> <li data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk><a href="/blog/immich-vs-photoprism/" data-astro-cid-7jjqptxk>Immich vs PhotoPrism: Which Self-Hosted Photo Backup Wins</a></h2> <p data-astro-cid-7jjqptxk>Both replace Google Photos. Immich has native apps, PhotoPrism has better search. Here is the real difference after running both on the same library.</p> </li><li data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk><a href="/blog/zoraxy-vs-nginx-proxy-manager/" data-astro-cid-7jjqptxk>Zoraxy vs Nginx Proxy Manager: Which Reverse Proxy to Use</a></h2> <p data-astro-cid-7jjqptxk>Nginx Proxy Manager has the ecosystem. Zoraxy has 10x lower memory use and more built-in features. Here is how they compare on a real homelab.</p> </li> </ul> </aside> </main> <footer class="site-footer"> <div class="wrap"> <p>
+&copy; 2026 Selfhost Stack <span id="busuanzi_container_site_pv" style="display:none"> <span class="stat-sep">·</span> <span id="busuanzi_value_site_pv">0</span> views
+</span> </p> <nav> <a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy/">Privacy</a> </nav> </div> </footer> <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> </body> </html>  
