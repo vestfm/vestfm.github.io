@@ -15,6 +15,7 @@ not ones copied from documentation.
 
 | Guide | What it covers |
 |---|---|
+| [A $10 USB Stick Runs 10 Services](https://vestfm.github.io/blog/openstick-10-dollar-homelab/) | What actually runs on 512 MB, and where it breaks |
 | [Immich vs PhotoPrism](https://vestfm.github.io/blog/immich-vs-photoprism/) | Which self-hosted photo backup fits your setup |
 | [Self-host Immich on a $5 VPS](https://vestfm.github.io/blog/self-host-immich-vps/) | Full walkthrough: VPS, Docker, Caddy, phone sync |
 | [Self-host Your Google Timeline](https://vestfm.github.io/blog/self-host-google-timeline-dawarich/) | Import Takeout data into Dawarich before it's gone |
