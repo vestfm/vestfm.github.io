@@ -15,6 +15,7 @@ not ones copied from documentation.
 
 | Guide | What it covers |
 |---|---|
+| [Jellyfin vs Plex](https://vestfm.github.io/blog/jellyfin-vs-plex/) | What $749.99 buys, with transcode benchmarks |
 | [A $10 USB Stick Runs 10 Services](https://vestfm.github.io/blog/openstick-10-dollar-homelab/) | What actually runs on 512 MB, and where it breaks |
 | [AdGuard Home vs Pi-hole](https://vestfm.github.io/blog/adguard-home-vs-pihole/) | DNS blocking setup, the port 53 conflict, and blocklist choices |
 | [Vaultwarden: Bitwarden in 200 MB](https://vestfm.github.io/blog/vaultwarden-self-hosted-password-manager/) | Self-hosted password manager with the official apps |
