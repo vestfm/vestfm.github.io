@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Vaultwarden: Self-Hosted Bitwarden in 200 MB of RAM — Selfhost Stack</title><meta name="description" content="The official Bitwarden server needs 4 GB. Vaultwarden does the same job in 200 MB and works with the official apps. Setup, security hardening, and backup."><link rel="canonical" href="https://vestfm.github.io/blog/vaultwarden-self-hosted-password-manager/"><meta name="keywords" content="vaultwarden, self hosted password manager, vaultwarden docker, bitwarden self hosted"><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:type" content="article"><meta property="og:title" content="Vaultwarden: Self-Hosted Bitwarden in 200 MB of RAM — Selfhost Stack"><meta property="og:description" content="The official Bitwarden server needs 4 GB. Vaultwarden does the same job in 200 MB and works with the official apps. Setup, security hardening, and backup."><meta property="og:url" content="https://vestfm.github.io/blog/vaultwarden-self-hosted-password-manager/"><meta property="og:image" content="https://vestfm.github.io/og-default.png"><meta property="og:site_name" content="Selfhost Stack"><meta property="og:locale" content="en_US"><meta property="article:published_time" content="2026-12-01T00:00:00.000Z"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Vaultwarden: Self-Hosted Bitwarden in 200 MB of RAM — Selfhost Stack"><meta name="twitter:description" content="The official Bitwarden server needs 4 GB. Vaultwarden does the same job in 200 MB and works with the official apps. Setup, security hardening, and backup."><meta name="twitter:image" content="https://vestfm.github.io/og-default.png"><link rel="alternate" type="application/rss+xml" title="Selfhost Stack" href="https://vestfm.github.io/rss.xml"><link rel="sitemap" type="application/xml" href="https://vestfm.github.io/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Selfhost Stack","url":"https://vestfm.github.io/","potentialAction":{"@type":"SearchAction","target":"https://vestfm.github.io/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Vaultwarden: Self-Hosted Bitwarden in 200 MB of RAM — Selfhost Stack","description":"The official Bitwarden server needs 4 GB. Vaultwarden does the same job in 200 MB and works with the official apps. Setup, security hardening, and backup.","image":"https://vestfm.github.io/og-default.png","datePublished":"2026-12-01T00:00:00.000Z","dateModified":"2026-12-01T00:00:00.000Z","author":{"@type":"Person","name":"Your Name"},"publisher":{"@type":"Organization","name":"Selfhost Stack"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://vestfm.github.io/blog/vaultwarden-self-hosted-password-manager/"},"keywords":"vaultwarden, self hosted password manager, vaultwarden docker, bitwarden self hosted"}</script><style>:root{--fg: #1a1a1a;--fg-muted: #666;--bg: #fff;--border: #e5e5e5;--accent: #185fa5;--code-bg: #f6f6f6;--max: 720px}@media(prefers-color-scheme:dark){:root{--fg: #e8e8e8;--fg-muted: #999;--bg: #16161a;--border: #2c2c32;--accent: #7fb3e3;--code-bg: #1f1f25}}*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,system-ui,sans-serif;font-size:17px;line-height:1.75;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body{margin:0}.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}.site-header{border-bottom:1px solid var(--border);padding:18px 0;margin-bottom:48px}.site-header .wrap{display:flex;justify-content:space-between;align-items:center;max-width:960px}.brand{font-weight:600;font-size:17px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.site-header nav{display:flex;gap:20px}.site-header nav a{color:var(--fg-muted);text-decoration:none;font-size:14px}.site-header nav a:hover{color:var(--fg)}main{min-height:60vh;padding-bottom:80px}h1{font-size:34px;line-height:1.25;letter-spacing:-.025em;margin:0 0 18px;font-weight:600}h2{font-size:23px;line-height:1.35;margin:44px 0 14px;letter-spacing:-.015em;font-weight:600}h3{font-size:18px;margin:30px 0 10px;font-weight:600}p{margin:0 0 20px}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{text-decoration-color:currentColor}ul,ol{padding-left:22px;margin:0 0 18px}li{margin-bottom:6px}blockquote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--border);color:var(--fg-muted)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--code-bg);padding:2px 5px;border-radius:3px}pre{background:var(--code-bg);padding:16px;border-radius:6px;overflow-x:auto;margin:0 0 20px}pre code{background:none;padding:0}img{max-width:100%;height:auto;border-radius:4px}hr{border:none;border-top:1px solid var(--border);margin:40px 0}table{width:100%;border-collapse:collapse;margin:28px 0;font-size:15px;line-height:1.5}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}th{font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--fg-muted);background:var(--code-bg)}tr:last-child td{border-bottom:none}tbody tr:hover{background:var(--code-bg)}@media(max-width:620px){table{font-size:13px}th,td{padding:8px 9px}}.site-footer{border-top:1px solid var(--border);padding:32px 0;margin-top:72px;color:var(--fg-muted);font-size:13px}.site-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:960px}.site-footer p{margin:0}.stat-sep{margin:0 6px;color:var(--border)}.site-footer nav{display:flex;gap:18px}.site-footer nav a{color:var(--fg-muted);text-decoration:none}.site-footer nav a:hover{color:var(--fg)}.post-meta{color:var(--fg-muted);font-size:13px;margin-bottom:32px}.post-list{list-style:none;padding:0}.post-list li{padding:18px 0;border-bottom:1px solid var(--border)}.post-list h2{margin:0 0 4px;font-size:18px}.post-list a{text-decoration:none;color:var(--fg)}.post-list a:hover{color:var(--accent)}.post-list p{margin:0;color:var(--fg-muted);font-size:14px}
+.breadcrumb[data-astro-cid-7jjqptxk]{font-size:13px;color:var(--fg-muted);margin-bottom:20px}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{color:var(--fg-muted);text-decoration:none}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{color:var(--accent)}.breadcrumb[data-astro-cid-7jjqptxk] span[data-astro-cid-7jjqptxk]{margin:0 4px}.post-head[data-astro-cid-7jjqptxk]{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.pill[data-astro-cid-7jjqptxk]{display:inline-block;font-size:12px;font-weight:500;padding:3px 11px;border-radius:100px;background:var(--code-bg);color:var(--fg-muted);border:1px solid var(--border)}.meta-sep[data-astro-cid-7jjqptxk]{font-size:13px;color:var(--fg-muted);display:flex;align-items:center;gap:8px}.dot[data-astro-cid-7jjqptxk]{color:var(--border)}.toc[data-astro-cid-7jjqptxk]{margin:34px 0 44px;padding:22px 26px;background:var(--code-bg);border-radius:8px;border:1px solid var(--border)}.toc-title[data-astro-cid-7jjqptxk]{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);margin:0 0 14px}.toc[data-astro-cid-7jjqptxk] ol[data-astro-cid-7jjqptxk]{margin:0;padding-left:18px;font-size:15px;line-height:1.95}.toc[data-astro-cid-7jjqptxk] li[data-astro-cid-7jjqptxk]{margin:0}.toc[data-astro-cid-7jjqptxk] li[data-astro-cid-7jjqptxk].sub{margin-left:16px;font-size:14px}.toc[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{color:var(--fg);text-decoration:none}.toc[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{color:var(--accent)}.author-card[data-astro-cid-7jjqptxk]{display:flex;gap:18px;margin-top:68px;padding-top:34px;border-top:1px solid var(--border)}.avatar[data-astro-cid-7jjqptxk]{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600}.author-body[data-astro-cid-7jjqptxk] strong[data-astro-cid-7jjqptxk]{font-size:15px}.author-body[data-astro-cid-7jjqptxk] p[data-astro-cid-7jjqptxk]{margin:7px 0 0;font-size:14px;line-height:1.65;color:var(--fg-muted)}.related[data-astro-cid-7jjqptxk]{margin-top:64px;padding-top:32px;border-top:1px solid var(--border)}.related[data-astro-cid-7jjqptxk] h2[data-astro-cid-7jjqptxk]{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-muted)}
+</style></head> <body> <header class="site-header"> <div class="wrap"> <a href="/" class="brand">Selfhost Stack</a> <nav> <a href="/blog/">Articles</a> <a href="/about/">About</a> <a href="/rss.xml">RSS</a> </nav> </div> </header> <main class="wrap">  <nav class="breadcrumb" aria-label="Breadcrumb" data-astro-cid-7jjqptxk> <a href="/" data-astro-cid-7jjqptxk>Home</a> <span data-astro-cid-7jjqptxk>/</span> <a href="/blog/" data-astro-cid-7jjqptxk>Articles</a> <span data-astro-cid-7jjqptxk>/</span> <span data-astro-cid-7jjqptxk>Tutorial</span> </nav> <article data-astro-cid-7jjqptxk> <div class="post-head" data-astro-cid-7jjqptxk> <span class="pill" data-astro-cid-7jjqptxk>Tutorial</span> <span class="meta-sep" data-astro-cid-7jjqptxk> <time datetime="2026-12-01T00:00:00.000Z" data-astro-cid-7jjqptxk> December 1, 2026 </time> <span class="dot" data-astro-cid-7jjqptxk>·</span> 6 min read
+</span> </div> <h1 data-astro-cid-7jjqptxk>Vaultwarden: Self-Hosted Bitwarden in 200 MB of RAM</h1> <nav class="toc" aria-label="Table of contents" data-astro-cid-7jjqptxk> <p class="toc-title" data-astro-cid-7jjqptxk>On this page</p> <ol data-astro-cid-7jjqptxk> <li class data-astro-cid-7jjqptxk> <a href="#what-you-actually-get" data-astro-cid-7jjqptxk>What you actually get</a> </li><li class data-astro-cid-7jjqptxk> <a href="#before-you-start-https-is-not-optional" data-astro-cid-7jjqptxk>Before you start: HTTPS is not optional</a> </li><li class data-astro-cid-7jjqptxk> <a href="#deploy-it" data-astro-cid-7jjqptxk>Deploy it</a> </li><li class data-astro-cid-7jjqptxk> <a href="#harden-it-in-five-minutes" data-astro-cid-7jjqptxk>Harden it in five minutes</a> </li><li class data-astro-cid-7jjqptxk> <a href="#connect-the-clients" data-astro-cid-7jjqptxk>Connect the clients</a> </li><li class data-astro-cid-7jjqptxk> <a href="#backup-the-part-people-skip" data-astro-cid-7jjqptxk>Backup: the part people skip</a> </li><li class data-astro-cid-7jjqptxk> <a href="#the-honest-cost-comparison" data-astro-cid-7jjqptxk>The honest cost comparison</a> </li><li class data-astro-cid-7jjqptxk> <a href="#frequently-asked-questions" data-astro-cid-7jjqptxk>Frequently asked questions</a> </li> </ol> </nav> <div class="prose" data-astro-cid-7jjqptxk> <p><strong>Short answer:</strong> Vaultwarden is a reimplementation of the Bitwarden server in Rust. It speaks the same protocol, so the official Bitwarden apps work unchanged, but it runs in ~200 MB instead of the 4 GB the official server requires.</p>
+<p>That memory difference is the whole point. Bitwarden’s self-hosted offering runs on SQL Server, a .NET stack, and several containers — a 4 GB VPS is the realistic minimum. Vaultwarden uses SQLite and a single binary, and runs happily on a 1 GB box alongside other services.</p>
+<h2 id="what-you-actually-get">What you actually get</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Vaultwarden</th>
+<th>Bitwarden (official)</th>
+<th>1Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAM needed</td>
+<td>~200 MB</td>
+<td>4 GB+</td>
+<td>N/A (cloud)</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>SQLite (or Postgres/MySQL)</td>
+<td>SQL Server</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Clients</td>
+<td>Official Bitwarden apps</td>
+<td>Official Bitwarden apps</td>
+<td>1Password apps</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Server cost only</td>
+<td>Server cost only</td>
+<td>$36/yr individual</td>
+</tr>
+<tr>
+<td>Shared vaults</td>
+<td>Yes (Organizations)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Built-in 2FA</td>
+<td>TOTP, WebAuthn</td>
+<td>TOTP, WebAuthn, Duo, YubiKey</td>
+<td>TOTP, hardware keys</td>
+</tr>
+<tr>
+<td>Emergency access</td>
+<td>No</td>
+<td>Yes (Premium)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>Community</td>
+<td>Official</td>
+<td>Official</td>
+</tr>
+</tbody>
+</table>
+<p>The clients are the same apps — iOS, Android, Chrome, Firefox, desktop, CLI. Nothing changes on the client side, which is why Vaultwarden is not a lock-in risk: if you switch back to official Bitwarden or to another Bitwarden-compatible server, your data moves with you.</p>
+<h2 id="before-you-start-https-is-not-optional">Before you start: HTTPS is not optional</h2>
+<p>The Bitwarden clients <strong>refuse to connect over plain HTTP</strong>. This is not a warning you can dismiss — the app will not sync, and there is no setting to override it.</p>
+<p>That means you need a domain and a valid certificate before the first login. If you do not have one, stop here; a password manager with a self-signed cert is unusable on mobile.</p>
+<p>The easiest path is Caddy, which issues and renews Let’s Encrypt certificates automatically:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>vault.yourdomain.com {</span></span>
+<span class="line"><span>    reverse_proxy localhost:8080</span></span>
+<span class="line"><span>    encode zstd gzip</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<p>If you are already running a reverse proxy, <a href="/blog/zoraxy-vs-nginx-proxy-manager/">the Zoraxy vs Nginx Proxy Manager comparison</a> covers the two options that work well here.</p>
+<h2 id="deploy-it">Deploy it</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> /opt/vaultwarden</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> /opt/vaultwarden</span></span></code></pre>
+<p>Generate the admin token hash first. Vaultwarden expects an Argon2 hash, not a plain password:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> --rm</span><span style="color:#79B8FF"> -it</span><span style="color:#9ECBFF"> vaultwarden/server</span><span style="color:#9ECBFF"> /vaultwarden</span><span style="color:#9ECBFF"> hash</span></span></code></pre>
+<p>It prompts for a password and prints something like <code>$argon2id$v=19$m=65540,t=3,p=4$...</code>. Copy that entire string.</p>
+<p><code>docker-compose.yml</code>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">services</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  vaultwarden</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    image</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">vaultwarden/server:latest</span></span>
+<span class="line"><span style="color:#85E89D">    container_name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">vaultwarden</span></span>
+<span class="line"><span style="color:#85E89D">    restart</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">unless-stopped</span></span>
+<span class="line"><span style="color:#85E89D">    environment</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      DOMAIN</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"https://vault.yourdomain.com"</span></span>
+<span class="line"><span style="color:#85E89D">      ADMIN_TOKEN</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"$argon2id$v=19$m=65540,t=3,p=4$..."</span></span>
+<span class="line"><span style="color:#85E89D">      SIGNUPS_ALLOWED</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"true"</span></span>
+<span class="line"><span style="color:#85E89D">      WEBSOCKET_ENABLED</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"true"</span></span>
+<span class="line"><span style="color:#85E89D">    volumes</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">./data:/data</span></span>
+<span class="line"><span style="color:#85E89D">    ports</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">"127.0.0.1:8080:80"</span></span></code></pre>
+<p>Two details worth noting:</p>
+<p><strong><code>127.0.0.1:8080:80</code></strong> binds only to localhost. The reverse proxy reaches it, the internet does not. Without the <code>127.0.0.1</code> prefix, port 8080 is exposed directly — a bad idea for a password vault.</p>
+<p><strong><code>SIGNUPS_ALLOWED: "true"</code></strong> is temporary. You need it to create your account. Set it to <code>false</code> and redeploy immediately after.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> up</span><span style="color:#79B8FF"> -d</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> logs</span><span style="color:#79B8FF"> -f</span><span style="color:#9ECBFF"> vaultwarden</span></span></code></pre>
+<p>Wait for <code>Rocket has launched from http://0.0.0.0:80</code>, then open <code>https://vault.yourdomain.com</code> and create your account.</p>
+<h2 id="harden-it-in-five-minutes">Harden it in five minutes</h2>
+<p><strong>1. Close registration.</strong> After creating your account, change <code>SIGNUPS_ALLOWED</code> to <code>"false"</code> and <code>docker compose up -d</code>. Without this, anyone who finds your URL can create an account on your server.</p>
+<p><strong>2. Enable 2FA on your account.</strong> Settings → Security → Two-step login. TOTP works with any authenticator app. WebAuthn works with hardware keys or platform authenticators.</p>
+<p><strong>3. Set the admin panel to private.</strong> In the admin panel (<code>/admin</code>, reached with the Argon2 token), under General settings, disable the option that allows new users. Also consider setting <code>ADMIN_RATELIMIT</code> if the server is public.</p>
+<p><strong>4. Turn on the fail2ban logging.</strong> Add <code>LOGIN_RATELIMIT_SECONDS=60</code> and <code>LOGIN_RATELIMIT_MAX_BACKOFF=120</code> to the environment. Vaultwarden then writes failed attempts to <code>/data/vaultwarden.log</code>, which you can feed to fail2ban.</p>
+<p><strong>5. Restrict the admin panel by IP</strong> at the reverse proxy layer, if your IP is stable. Caddy:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>vault.yourdomain.com {</span></span>
+<span class="line"><span>    @admin path /admin*</span></span>
+<span class="line"><span>    @notme not remote_ip 203.0.113.10</span></span>
+<span class="line"><span>    respond @admin 403 {</span></span>
+<span class="line"><span>        @notme true</span></span>
+<span class="line"><span>    }</span></span>
+<span class="line"><span>    reverse_proxy localhost:8080</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<h2 id="connect-the-clients">Connect the clients</h2>
+<p>Install the <strong>Bitwarden</strong> app (not a Vaultwarden app — there isn’t one). Before logging in, open settings and set the <strong>Server URL</strong>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>https://vault.yourdomain.com</span></span></code></pre>
+<p>On mobile this is under the region selector: tap the gear icon → Self-hosted → enter the URL. On desktop it is in the login screen’s settings menu.</p>
+<p>Then log in with the account you created. Everything syncs normally — passwords, cards, identities, TOTP codes, attachments.</p>
+<h2 id="backup-the-part-people-skip">Backup: the part people skip</h2>
+<p>The <code>/data</code> directory is the entire server state:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>/data/</span></span>
+<span class="line"><span>├── db.sqlite3          ← accounts, vault items (encrypted)</span></span>
+<span class="line"><span>├── rsa_key.pem         ← server signing key</span></span>
+<span class="line"><span>├── rsa_key.pub.pem</span></span>
+<span class="line"><span>├── attachments/        ← uploaded files</span></span>
+<span class="line"><span>├── sends/              ← Bitwarden Send items</span></span>
+<span class="line"><span>└── config.json</span></span></code></pre>
+<p>Losing <code>rsa_key.pem</code> means clients cannot verify the server and will refuse to sync until you re-authenticate every device. Losing <code>db.sqlite3</code> means losing the vault.</p>
+<p>Back up all of it, encrypted, off the server:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D">#!/bin/bash</span></span>
+<span class="line"><span style="color:#79B8FF">set</span><span style="color:#79B8FF"> -e</span></span>
+<span class="line"><span style="color:#E1E4E8">BACKUP_DIR</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">/opt/vaultwarden/backups</span></span>
+<span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$BACKUP_DIR</span><span style="color:#9ECBFF">"</span></span>
+<span class="line"><span style="color:#B392F0">tar</span><span style="color:#9ECBFF"> czf</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$BACKUP_DIR</span><span style="color:#9ECBFF">/vw-$(</span><span style="color:#B392F0">date</span><span style="color:#9ECBFF"> +%F).tar.gz"</span><span style="color:#79B8FF"> -C</span><span style="color:#9ECBFF"> /opt/vaultwarden</span><span style="color:#9ECBFF"> data</span></span>
+<span class="line"><span style="color:#B392F0">find</span><span style="color:#9ECBFF"> "</span><span style="color:#E1E4E8">$BACKUP_DIR</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF"> -name</span><span style="color:#9ECBFF"> "vw-*.tar.gz"</span><span style="color:#79B8FF"> -mtime</span><span style="color:#9ECBFF"> +14</span><span style="color:#79B8FF"> -delete</span></span></code></pre>
+<p>Add that to cron and copy the archives somewhere else — a second machine, or object storage. A backup on the same disk is not a backup.</p>
+<p><strong>Critical caveat:</strong> the database is encrypted with keys derived from each user’s master password. You cannot recover a vault from the backup without the master password. Store your master password in a second password manager or on paper.</p>
+<h2 id="the-honest-cost-comparison">The honest cost comparison</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Yearly</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bitwarden Premium</td>
+<td>$10</td>
+<td>Cheapest paid option, includes TOTP and emergency access</td>
+</tr>
+<tr>
+<td>1Password Individual</td>
+<td>$36</td>
+<td>Best UX, no self-hosting</td>
+</tr>
+<tr>
+<td><strong>Vaultwarden on existing VPS</strong></td>
+<td><strong>$0</strong></td>
+<td>Only if you already pay for a server</td>
+</tr>
+<tr>
+<td>Vaultwarden on new VPS</td>
+<td>$60</td>
+<td>$5/mo box dedicated to it</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Self-hosting does not save money here.</strong> At $10/year, Bitwarden Premium is cheaper than any VPS you would rent for this.</p>
+<p>The reasons to run Vaultwarden are not financial:</p>
+<ul>
+<li><strong>No third-party trust</strong> — your encrypted vault never leaves your server</li>
+<li><strong>Unlimited sharing</strong> — Organizations with multiple users cost nothing (Bitwarden charges per seat)</li>
+<li><strong>Attachment storage</strong> — limited only by your disk, not a plan quota</li>
+<li><strong>It is already running</strong> — if you have a VPS for <a href="/blog/self-host-immich-vps/">Immich</a> or anything else, Vaultwarden adds 200 MB and nothing to the bill</li>
+</ul>
+<p>That last point is the only one that makes financial sense. If you are renting a server specifically for a password manager, buy the $10 plan instead.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>Is Vaultwarden as secure as official Bitwarden?</strong>
+The encryption model is identical — the vault is encrypted client-side with your master password, so the server never sees plaintext. Vaultwarden has had security advisories, but so has Bitwarden. The larger risk in self-hosting is operational: an unpatched server, a missing backup, or an exposed admin panel.</p>
+<p><strong>Can I migrate from Bitwarden to Vaultwarden?</strong>
+Yes, and it is the export/import path you would use between any two Bitwarden-compatible servers. Export as JSON from the old account, import into the new one. Attachments need to be moved separately.</p>
+<p><strong>Does it work with Bitwarden’s browser extension?</strong>
+Yes. Set the server URL in the extension’s settings, then log in normally.</p>
+<p><strong>What happens if my server goes down while travelling?</strong>
+Clients cache the vault locally and keep working offline. New items sync when the server comes back. This is why the mobile app is usable even if your server has downtime.</p>
+<p><strong>Can multiple people share a vault?</strong>
+Yes, through Organizations — the same feature Bitwarden charges per-seat for. On Vaultwarden there are no seat limits.</p>
+<p><strong>Is SQLite fast enough?</strong>
+For a family or small team, yes. SQLite handles a few hundred writes per day without noticing. If you have more than ~20 active users, switch to the Postgres backend via <code>DATABASE_URL</code>.</p>
+<hr>
+<p>Once this is running, a natural next addition is <a href="/blog/adguard-home-vs-pihole/">AdGuard Home</a> on the same box — DNS filtering and a password vault are both low-traffic, always-on services that pair well.</p> </div> <div class="author-card" data-astro-cid-7jjqptxk> <div class="avatar" aria-hidden="true" data-astro-cid-7jjqptxk>S</div> <div class="author-body" data-astro-cid-7jjqptxk> <strong data-astro-cid-7jjqptxk>Selfhost Stack</strong> <p data-astro-cid-7jjqptxk>
+Every guide here is written after running the service for at least two
+          weeks on hardware under €100. If a command in this article did not work
+          on your setup, <a href="/contact/" data-astro-cid-7jjqptxk>send the error</a> — it usually
+          identifies the cause immediately.
+</p> </div> </div> </article> <aside class="related" data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk>Related articles</h2> <ul class="post-list" data-astro-cid-7jjqptxk> <li data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk><a href="/blog/self-host-google-timeline-dawarich/" data-astro-cid-7jjqptxk>Google Deleted Your Timeline. Here&#39;s How to Self-Host It</a></h2> <p data-astro-cid-7jjqptxk>Google moved Location History to your phone, and switching devices wipes it. Dawarich imports your Takeout export and keeps tracking on your own server.</p> </li><li data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk><a href="/blog/self-host-immich-vps/" data-astro-cid-7jjqptxk>How to Self-Host Immich on a $5 VPS (2026 Guide)</a></h2> <p data-astro-cid-7jjqptxk>Full walkthrough: provision a VPS, install Immich with Docker Compose, add a domain with automatic SSL, and connect your phone. About 30 minutes end to end.</p> </li><li data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk><a href="/blog/adguard-home-vs-pihole/" data-astro-cid-7jjqptxk>AdGuard Home vs Pi-hole: Which DNS Blocker to Self-Host</a></h2> <p data-astro-cid-7jjqptxk>One is a single Go binary, the other a PHP stack. AdGuard Home blocks 60% of queries on a $10 stick — here is the setup and where Pi-hole still wins.</p> </li> </ul> </aside> </main> <footer class="site-footer"> <div class="wrap"> <p>
+&copy; 2026 Selfhost Stack <span id="busuanzi_container_site_pv" style="display:none"> <span class="stat-sep">·</span> <span id="busuanzi_value_site_pv">0</span> views
+</span> </p> <nav> <a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy/">Privacy</a> </nav> </div> </footer> <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> </body> </html>  
