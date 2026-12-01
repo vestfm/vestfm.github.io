@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# 把 your-domain.com 改成你的真实域名
 Sitemap: https://vestfm.github.io/sitemap-index.xml
