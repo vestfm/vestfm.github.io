@@ -206,6 +206,8 @@
 <p>Not as a buying guide — as a demonstration of how little hardware self-hosting actually needs.</p>
 <p>The services on that list are the ones people run on $20/month cloud instances without thinking about it. DNS filtering, uptime monitoring, feed reading: none of these need a modern CPU or 4 GB of RAM. They need to be always on, and that is the only requirement.</p>
 <p>If you are paying for a VPS to run AdGuard Home and Uptime Kuma, a $10 stick — or the phone in your drawer — does the same job for the price of the electricity.</p>
+<p>That said, the stick cannot be your only server. Anything with a database, a public IP requirement, or real traffic belongs on a VPS — <a href="/blog/self-host-immich-vps/">Immich on a $5 VPS</a> is a working example of where that line sits.</p>
+<p>If you end up running several services on one box, you will want a reverse proxy in front of them. <a href="/blog/zoraxy-vs-nginx-proxy-manager/">Zoraxy vs Nginx Proxy Manager</a> compares the two options that matter, including memory use — which is the deciding factor on hardware this small.</p>
 <h2 id="frequently-asked-questions">Frequently asked questions</h2>
 <p><strong>Where do you buy an OpenStick?</strong>
 Search “MSM8916” or “OpenStick” on AliExpress or Taobao. They are sold as 4G LTE USB dongles, usually $8–15. Look for models listed as compatible with the msm8916-mainline project before buying — not all variants are supported.</p>
