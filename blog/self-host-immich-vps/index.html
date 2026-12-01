@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>How to Self-Host Immich on a $5 VPS (2026 Guide) — Selfhost Stack</title><meta name="description" content="Full walkthrough: provision a VPS, install Immich with Docker Compose, add a domain with automatic SSL, and connect your phone. About 30 minutes end to end."><link rel="canonical" href="https://your-domain.com/blog/self-host-immich-vps/"><meta name="keywords" content="self host immich, immich vps, immich docker compose, immich install guide"><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:type" content="article"><meta property="og:title" content="How to Self-Host Immich on a $5 VPS (2026 Guide) — Selfhost Stack"><meta property="og:description" content="Full walkthrough: provision a VPS, install Immich with Docker Compose, add a domain with automatic SSL, and connect your phone. About 30 minutes end to end."><meta property="og:url" content="https://your-domain.com/blog/self-host-immich-vps/"><meta property="og:image" content="https://your-domain.com/og-default.png"><meta property="og:site_name" content="Selfhost Stack"><meta property="og:locale" content="en_US"><meta property="article:published_time" content="2026-12-01T00:00:00.000Z"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to Self-Host Immich on a $5 VPS (2026 Guide) — Selfhost Stack"><meta name="twitter:description" content="Full walkthrough: provision a VPS, install Immich with Docker Compose, add a domain with automatic SSL, and connect your phone. About 30 minutes end to end."><meta name="twitter:image" content="https://your-domain.com/og-default.png"><link rel="alternate" type="application/rss+xml" title="Selfhost Stack" href="https://your-domain.com/rss.xml"><link rel="sitemap" type="application/xml" href="https://your-domain.com/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Selfhost Stack","url":"https://your-domain.com/","potentialAction":{"@type":"SearchAction","target":"https://your-domain.com/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Self-Host Immich on a $5 VPS (2026 Guide) — Selfhost Stack","description":"Full walkthrough: provision a VPS, install Immich with Docker Compose, add a domain with automatic SSL, and connect your phone. About 30 minutes end to end.","image":"https://your-domain.com/og-default.png","datePublished":"2026-12-01T00:00:00.000Z","dateModified":"2026-12-01T00:00:00.000Z","author":{"@type":"Person","name":"Your Name"},"publisher":{"@type":"Organization","name":"Selfhost Stack"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://your-domain.com/blog/self-host-immich-vps/"},"keywords":"self host immich, immich vps, immich docker compose, immich install guide"}</script><style>:root{--fg: #1a1a1a;--fg-muted: #666;--bg: #fff;--border: #e5e5e5;--accent: #185fa5;--code-bg: #f6f6f6;--max: 720px}@media(prefers-color-scheme:dark){:root{--fg: #e8e8e8;--fg-muted: #999;--bg: #16161a;--border: #2c2c32;--accent: #7fb3e3;--code-bg: #1f1f25}}*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,system-ui,sans-serif;font-size:17px;line-height:1.75;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body{margin:0}.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}.site-header{border-bottom:1px solid var(--border);padding:18px 0;margin-bottom:48px}.site-header .wrap{display:flex;justify-content:space-between;align-items:center;max-width:960px}.brand{font-weight:600;font-size:17px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.site-header nav{display:flex;gap:20px}.site-header nav a{color:var(--fg-muted);text-decoration:none;font-size:14px}.site-header nav a:hover{color:var(--fg)}main{min-height:60vh;padding-bottom:80px}h1{font-size:34px;line-height:1.25;letter-spacing:-.025em;margin:0 0 18px;font-weight:600}h2{font-size:23px;line-height:1.35;margin:44px 0 14px;letter-spacing:-.015em;font-weight:600}h3{font-size:18px;margin:30px 0 10px;font-weight:600}p{margin:0 0 20px}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{text-decoration-color:currentColor}ul,ol{padding-left:22px;margin:0 0 18px}li{margin-bottom:6px}blockquote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--border);color:var(--fg-muted)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--code-bg);padding:2px 5px;border-radius:3px}pre{background:var(--code-bg);padding:16px;border-radius:6px;overflow-x:auto;margin:0 0 20px}pre code{background:none;padding:0}img{max-width:100%;height:auto;border-radius:4px}hr{border:none;border-top:1px solid var(--border);margin:40px 0}table{width:100%;border-collapse:collapse;margin:28px 0;font-size:15px;line-height:1.5}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}th{font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--fg-muted);background:var(--code-bg)}tr:last-child td{border-bottom:none}tbody tr:hover{background:var(--code-bg)}@media(max-width:620px){table{font-size:13px}th,td{padding:8px 9px}}.site-footer{border-top:1px solid var(--border);padding:32px 0;margin-top:72px;color:var(--fg-muted);font-size:13px}.site-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:960px}.site-footer p{margin:0}.site-footer nav{display:flex;gap:18px}.site-footer nav a{color:var(--fg-muted);text-decoration:none}.site-footer nav a:hover{color:var(--fg)}.post-meta{color:var(--fg-muted);font-size:13px;margin-bottom:32px}.post-list{list-style:none;padding:0}.post-list li{padding:18px 0;border-bottom:1px solid var(--border)}.post-list h2{margin:0 0 4px;font-size:18px}.post-list a{text-decoration:none;color:var(--fg)}.post-list a:hover{color:var(--accent)}.post-list p{margin:0;color:var(--fg-muted);font-size:14px}
+.breadcrumb[data-astro-cid-7jjqptxk]{font-size:13px;color:var(--fg-muted);margin-bottom:20px}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{color:var(--fg-muted);text-decoration:none}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{color:var(--accent)}.breadcrumb[data-astro-cid-7jjqptxk] span[data-astro-cid-7jjqptxk]{margin:0 4px}.post-head[data-astro-cid-7jjqptxk]{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.pill[data-astro-cid-7jjqptxk]{display:inline-block;font-size:12px;font-weight:500;padding:3px 11px;border-radius:100px;background:var(--code-bg);color:var(--fg-muted);border:1px solid var(--border)}.meta-sep[data-astro-cid-7jjqptxk]{font-size:13px;color:var(--fg-muted);display:flex;align-items:center;gap:8px}.dot[data-astro-cid-7jjqptxk]{color:var(--border)}.toc[data-astro-cid-7jjqptxk]{margin:34px 0 44px;padding:22px 26px;background:var(--code-bg);border-radius:8px;border:1px solid var(--border)}.toc-title[data-astro-cid-7jjqptxk]{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);margin:0 0 14px}.toc[data-astro-cid-7jjqptxk] ol[data-astro-cid-7jjqptxk]{margin:0;padding-left:18px;font-size:15px;line-height:1.95}.toc[data-astro-cid-7jjqptxk] li[data-astro-cid-7jjqptxk]{margin:0}.toc[data-astro-cid-7jjqptxk] li[data-astro-cid-7jjqptxk].sub{margin-left:16px;font-size:14px}.toc[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{color:var(--fg);text-decoration:none}.toc[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{color:var(--accent)}.author-card[data-astro-cid-7jjqptxk]{display:flex;gap:18px;margin-top:68px;padding-top:34px;border-top:1px solid var(--border)}.avatar[data-astro-cid-7jjqptxk]{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600}.author-body[data-astro-cid-7jjqptxk] strong[data-astro-cid-7jjqptxk]{font-size:15px}.author-body[data-astro-cid-7jjqptxk] p[data-astro-cid-7jjqptxk]{margin:7px 0 0;font-size:14px;line-height:1.65;color:var(--fg-muted)}.related[data-astro-cid-7jjqptxk]{margin-top:64px;padding-top:32px;border-top:1px solid var(--border)}.related[data-astro-cid-7jjqptxk] h2[data-astro-cid-7jjqptxk]{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-muted)}
+</style></head> <body> <header class="site-header"> <div class="wrap"> <a href="/" class="brand">Selfhost Stack</a> <nav> <a href="/blog/">Articles</a> <a href="/about/">About</a> <a href="/rss.xml">RSS</a> </nav> </div> </header> <main class="wrap">  <nav class="breadcrumb" aria-label="Breadcrumb" data-astro-cid-7jjqptxk> <a href="/" data-astro-cid-7jjqptxk>Home</a> <span data-astro-cid-7jjqptxk>/</span> <a href="/blog/" data-astro-cid-7jjqptxk>Articles</a> <span data-astro-cid-7jjqptxk>/</span> <span data-astro-cid-7jjqptxk>Tutorial</span> </nav> <article data-astro-cid-7jjqptxk> <div class="post-head" data-astro-cid-7jjqptxk> <span class="pill" data-astro-cid-7jjqptxk>Tutorial</span> <span class="meta-sep" data-astro-cid-7jjqptxk> <time datetime="2026-12-01T00:00:00.000Z" data-astro-cid-7jjqptxk> December 1, 2026 </time> <span class="dot" data-astro-cid-7jjqptxk>·</span> 5 min read
+</span> </div> <h1 data-astro-cid-7jjqptxk>How to Self-Host Immich on a $5 VPS (2026 Guide)</h1> <nav class="toc" aria-label="Table of contents" data-astro-cid-7jjqptxk> <p class="toc-title" data-astro-cid-7jjqptxk>On this page</p> <ol data-astro-cid-7jjqptxk> <li class data-astro-cid-7jjqptxk> <a href="#step-1-pick-a-server" data-astro-cid-7jjqptxk>Step 1: Pick a server</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-2-prepare-the-server" data-astro-cid-7jjqptxk>Step 2: Prepare the server</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-3-install-docker" data-astro-cid-7jjqptxk>Step 3: Install Docker</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-4-deploy-immich" data-astro-cid-7jjqptxk>Step 4: Deploy Immich</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-5-domain-and-https" data-astro-cid-7jjqptxk>Step 5: Domain and HTTPS</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-6-connect-your-phone" data-astro-cid-7jjqptxk>Step 6: Connect your phone</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-7-back-up-the-database" data-astro-cid-7jjqptxk>Step 7: Back up the database</a> </li><li class data-astro-cid-7jjqptxk> <a href="#common-errors" data-astro-cid-7jjqptxk>Common errors</a> </li><li class data-astro-cid-7jjqptxk> <a href="#what-this-costs-to-run" data-astro-cid-7jjqptxk>What this costs to run</a> </li> </ol> </nav> <div class="prose" data-astro-cid-7jjqptxk> <p>Immich replaces Google Photos: automatic phone backup, a timeline, face recognition, shared albums. This guide gets it running on a $5/month VPS with a real domain and valid SSL, in about 30 minutes.</p>
+<p>The one thing you need to decide upfront is storage size. A 2 vCPU / 4 GB / 80 GB VPS runs Immich comfortably; the constraint is disk, not CPU.</p>
+<h2 id="step-1-pick-a-server">Step 1: Pick a server</h2>
+<p>You need 4 GB RAM minimum. The machine learning container (face recognition, semantic search) is memory-hungry during the first index.</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Plan</th>
+<th>Spec</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hetzner</td>
+<td>CX22</td>
+<td>2 vCPU / 4 GB / 40 GB</td>
+<td>~€4.5/mo</td>
+</tr>
+<tr>
+<td>Hetzner</td>
+<td>CX32</td>
+<td>4 vCPU / 8 GB / 80 GB</td>
+<td>~€8/mo</td>
+</tr>
+<tr>
+<td>DigitalOcean</td>
+<td>Basic</td>
+<td>2 vCPU / 4 GB / 80 GB</td>
+<td>$24/mo</td>
+</tr>
+<tr>
+<td>Netcup</td>
+<td>VPS 1000</td>
+<td>4 vCPU / 8 GB / 160 GB</td>
+<td>~€8/mo</td>
+</tr>
+</tbody>
+</table>
+<p>Hetzner is the cost leader in the EU. DigitalOcean costs more but has data centers in more regions. If you are in Asia, look at Netcup or a local provider — latency to the photo server affects upload speed.</p>
+<p><strong>Disk is the real constraint.</strong> 40 GB holds roughly 30,000 phone photos. If you shoot video, budget 10× that. Hetzner lets you attach a volume later; most providers do.</p>
+<p>Choose Ubuntu 24.04 as the OS.</p>
+<h2 id="step-2-prepare-the-server">Step 2: Prepare the server</h2>
+<p>SSH in as root and update:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> update</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> upgrade</span><span style="color:#79B8FF"> -y</span></span>
+<span class="line"><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> install</span><span style="color:#79B8FF"> -y</span><span style="color:#9ECBFF"> curl</span><span style="color:#9ECBFF"> wget</span><span style="color:#9ECBFF"> git</span><span style="color:#9ECBFF"> ufw</span></span></code></pre>
+<p>Set up a firewall. Only SSH, HTTP, and HTTPS need to be open:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">ufw</span><span style="color:#9ECBFF"> allow</span><span style="color:#9ECBFF"> 22/tcp</span></span>
+<span class="line"><span style="color:#B392F0">ufw</span><span style="color:#9ECBFF"> allow</span><span style="color:#9ECBFF"> 80/tcp</span></span>
+<span class="line"><span style="color:#B392F0">ufw</span><span style="color:#9ECBFF"> allow</span><span style="color:#9ECBFF"> 443/tcp</span></span>
+<span class="line"><span style="color:#B392F0">ufw</span><span style="color:#79B8FF"> --force</span><span style="color:#9ECBFF"> enable</span></span></code></pre>
+<p>If your provider has an external firewall (Hetzner Cloud Firewall, DigitalOcean Cloud Firewalls), open the same ports there too. Forgetting this is the single most common cause of “the site does not load.”</p>
+<h2 id="step-3-install-docker">Step 3: Install Docker</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -fsSL</span><span style="color:#9ECBFF"> https://get.docker.com</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> sh</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#79B8FF"> --version</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> version</span></span></code></pre>
+<p>On Ubuntu 24.04 the runtime ships with the Compose v2 plugin, so <code>docker compose</code> works without a separate install.</p>
+<h2 id="step-4-deploy-immich">Step 4: Deploy Immich</h2>
+<p>Do not hand-write the compose file. Immich ships an official one that matches the current database schema, and getting the PostgreSQL vector extension wrong will cost you an hour.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> /opt/immich</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> /opt/immich</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">wget</span><span style="color:#79B8FF"> -O</span><span style="color:#9ECBFF"> docker-compose.yml</span><span style="color:#9ECBFF"> https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml</span></span>
+<span class="line"><span style="color:#B392F0">wget</span><span style="color:#79B8FF"> -O</span><span style="color:#9ECBFF"> .env</span><span style="color:#9ECBFF"> https://github.com/immich-app/immich/releases/latest/download/example.env</span></span></code></pre>
+<p>Now edit <code>.env</code>. The lines that matter:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D"># Upload location — where your photos actually live</span></span>
+<span class="line"><span style="color:#E1E4E8">UPLOAD_LOCATION</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">/opt/immich/library</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># PostgreSQL password — generate a strong one</span></span>
+<span class="line"><span style="color:#E1E4E8">DB_PASSWORD</span><span style="color:#F97583">=&#x3C;</span><span style="color:#9ECBFF">run:</span><span style="color:#B392F0"> openssl</span><span style="color:#9ECBFF"> rand</span><span style="color:#79B8FF"> -base64</span><span style="color:#79B8FF"> 2</span><span style="color:#F97583">4></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Timezone, affects date grouping in the timeline</span></span>
+<span class="line"><span style="color:#E1E4E8">TZ</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">Europe/Berlin</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Immich version — pin it, do not use "release" in production</span></span>
+<span class="line"><span style="color:#E1E4E8">IMMICH_VERSION</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">v1.142.0</span></span></code></pre>
+<p>Create the upload directory and start the stack:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> /opt/immich/library</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> up</span><span style="color:#79B8FF"> -d</span></span></code></pre>
+<p>Four containers start: <code>immich_server</code>, <code>immich_machine_learning</code>, <code>database</code>, and <code>redis</code>. First start takes two to three minutes while the database initializes.</p>
+<p>Check that everything is healthy:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> ps</span></span></code></pre>
+<p>All four should show <code>running</code>. Then verify the API responds locally:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -I</span><span style="color:#9ECBFF"> http://localhost:2283</span></span></code></pre>
+<p>A <code>200</code> or <code>302</code> means the server is up.</p>
+<h2 id="step-5-domain-and-https">Step 5: Domain and HTTPS</h2>
+<p>Immich needs HTTPS for the mobile app to connect — Android blocks cleartext HTTP by default, and the app will refuse to sync over plain HTTP.</p>
+<p>Point an A record at your server IP:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>photos.yourdomain.com  →  203.0.113.10</span></span></code></pre>
+<p>Then install Caddy, which handles certificate issuance and renewal automatically:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> install</span><span style="color:#79B8FF"> -y</span><span style="color:#9ECBFF"> debian-keyring</span><span style="color:#9ECBFF"> debian-archive-keyring</span><span style="color:#9ECBFF"> apt-transport-https</span></span>
+<span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -1sLf</span><span style="color:#9ECBFF"> 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key'</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> gpg</span><span style="color:#79B8FF"> --dearmor</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> /usr/share/keyrings/caddy-stable-archive-keyring.gpg</span></span>
+<span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -1sLf</span><span style="color:#9ECBFF"> 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt'</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> tee</span><span style="color:#9ECBFF"> /etc/apt/sources.list.d/caddy-stable.list</span></span>
+<span class="line"><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> update</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> install</span><span style="color:#79B8FF"> -y</span><span style="color:#9ECBFF"> caddy</span></span></code></pre>
+<p>Replace the contents of <code>/etc/caddy/Caddyfile</code>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>photos.yourdomain.com {</span></span>
+<span class="line"><span>    reverse_proxy localhost:2283</span></span>
+<span class="line"><span>    encode zstd gzip</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>    # Allow large uploads — Immich streams, but proxies buffer by default</span></span>
+<span class="line"><span>    request_body {</span></span>
+<span class="line"><span>        max_size 10GB</span></span>
+<span class="line"><span>    }</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">systemctl</span><span style="color:#9ECBFF"> restart</span><span style="color:#9ECBFF"> caddy</span></span>
+<span class="line"><span style="color:#B392F0">systemctl</span><span style="color:#9ECBFF"> status</span><span style="color:#9ECBFF"> caddy</span><span style="color:#79B8FF"> --no-pager</span></span></code></pre>
+<p>Caddy requests a Let’s Encrypt certificate on first request. DNS must already resolve before this works — if the record was just created, wait five minutes.</p>
+<h2 id="step-6-connect-your-phone">Step 6: Connect your phone</h2>
+<p>Open <code>https://photos.yourdomain.com</code> in a browser and create the admin account first. Then install the app:</p>
+<ul>
+<li><strong>iOS</strong>: Immich from the App Store</li>
+<li><strong>Android</strong>: Immich from F-Droid, GitHub Releases, or Play Store</li>
+</ul>
+<p>In the app, enter the server URL as <code>https://photos.yourdomain.com</code> — include the scheme, no trailing slash.</p>
+<p>Enable <strong>Background Backup</strong> in the app settings. On Android, also disable battery optimization for Immich, or the OS will kill the upload worker after a few minutes. This is the second most common support question.</p>
+<h2 id="step-7-back-up-the-database">Step 7: Back up the database</h2>
+<p>The photos are just files — back them up with <code>rsync</code> or <code>restic</code>. The database is what you cannot rebuild, because it holds the index, faces, and album structure.</p>
+<p>A nightly dump is enough:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">cat</span><span style="color:#F97583"> ></span><span style="color:#9ECBFF"> /opt/immich/backup.sh</span><span style="color:#F97583"> &#x3C;&#x3C;</span><span style="color:#9ECBFF">'EOF'</span></span>
+<span class="line"><span style="color:#9ECBFF">#!/bin/bash</span></span>
+<span class="line"><span style="color:#9ECBFF">set -e</span></span>
+<span class="line"><span style="color:#9ECBFF">BACKUP_DIR=/opt/immich/backups</span></span>
+<span class="line"><span style="color:#9ECBFF">mkdir -p "$BACKUP_DIR"</span></span>
+<span class="line"><span style="color:#9ECBFF">docker exec immich_postgres pg_dumpall --clean --if-exists --username=postgres \</span></span>
+<span class="line"><span style="color:#9ECBFF">  | gzip > "$BACKUP_DIR/immich-$(date +%F).sql.gz"</span></span>
+<span class="line"><span style="color:#9ECBFF">find "$BACKUP_DIR" -name "immich-*.sql.gz" -mtime +14 -delete</span></span>
+<span class="line"><span style="color:#9ECBFF">EOF</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">chmod</span><span style="color:#9ECBFF"> +x</span><span style="color:#9ECBFF"> /opt/immich/backup.sh</span></span>
+<span class="line"><span style="color:#79B8FF">echo</span><span style="color:#9ECBFF"> "0 3 * * * /opt/immich/backup.sh"</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> crontab</span><span style="color:#9ECBFF"> -</span></span></code></pre>
+<p>Restoring means: restore the database dump, then point <code>UPLOAD_LOCATION</code> at the photo folder. Immich re-links files by checksum.</p>
+<h2 id="common-errors">Common errors</h2>
+<p><strong><code>dependency failed to start: container immich_postgres is unhealthy</code></strong>
+The vector extension image failed to pull. Confirm <code>IMMICH_VERSION</code> in <code>.env</code> is a real release tag, not <code>release</code> or <code>latest</code>.</p>
+<p><strong>Site loads but uploads fail at 100%</strong>
+Proxy body size limit. The Caddy snippet above sets 10 GB; if you use Nginx, add <code>client_max_body_size 10G;</code>.</p>
+<p><strong>Mobile app says “cannot connect”</strong>
+Usually one of three things: no valid certificate (check <code>https://</code> in a browser first), a trailing slash in the server URL, or the provider’s external firewall blocking 443.</p>
+<p><strong>Machine learning container uses all RAM</strong>
+Expected during the first index of a large library. It settles. If the server OOM-kills, add swap:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">fallocate</span><span style="color:#79B8FF"> -l</span><span style="color:#9ECBFF"> 4G</span><span style="color:#9ECBFF"> /swapfile</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#B392F0">chmod</span><span style="color:#79B8FF"> 600</span><span style="color:#9ECBFF"> /swapfile</span></span>
+<span class="line"><span style="color:#B392F0">mkswap</span><span style="color:#9ECBFF"> /swapfile</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#B392F0">swapon</span><span style="color:#9ECBFF"> /swapfile</span></span>
+<span class="line"><span style="color:#79B8FF">echo</span><span style="color:#9ECBFF"> '/swapfile none swap sw 0 0'</span><span style="color:#F97583"> >></span><span style="color:#9ECBFF"> /etc/fstab</span></span></code></pre>
+<h2 id="what-this-costs-to-run">What this costs to run</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Monthly</th>
+<th>Yearly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hetzner CX22</td>
+<td>€4.5</td>
+<td>€54</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>—</td>
+<td>~$11</td>
+</tr>
+<tr>
+<td>SSL</td>
+<td>$0</td>
+<td>$0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>~$65/year</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Google One 2 TB is $120/year and rising. The break-even is month seven, and after that you own the data.</p>
+<p>The real limit is disk. At 40 GB you have room for roughly 30,000 photos; when you outgrow it, attach a volume rather than migrating servers — Immich reads <code>UPLOAD_LOCATION</code> from <code>.env</code> and does not care where it points.</p> </div> <div class="author-card" data-astro-cid-7jjqptxk> <div class="avatar" aria-hidden="true" data-astro-cid-7jjqptxk>S</div> <div class="author-body" data-astro-cid-7jjqptxk> <strong data-astro-cid-7jjqptxk>Selfhost Stack</strong> <p data-astro-cid-7jjqptxk>
+Every guide here is written after running the service for at least two
+          weeks on hardware under €100. If a command in this article did not work
+          on your setup, <a href="/contact/" data-astro-cid-7jjqptxk>send the error</a> — it usually
+          identifies the cause immediately.
+</p> </div> </div> </article> <aside class="related" data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk>Related articles</h2> <ul class="post-list" data-astro-cid-7jjqptxk> <li data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk><a href="/blog/self-host-google-timeline-dawarich/" data-astro-cid-7jjqptxk>Google Deleted Your Timeline. Here&#39;s How to Self-Host It</a></h2> <p data-astro-cid-7jjqptxk>Google moved Location History to your phone, and switching devices wipes it. Dawarich imports your Takeout export and keeps tracking on your own server.</p> </li> </ul> </aside> </main> <footer class="site-footer"> <div class="wrap"> <p>&copy; 2026 Selfhost Stack</p> <nav> <a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy/">Privacy</a> </nav> </div> </footer> </body></html> 
