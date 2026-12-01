@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>AdGuard Home vs Pi-hole: Which DNS Blocker to Self-Host — Selfhost Stack</title><meta name="description" content="One is a single Go binary, the other a PHP stack. AdGuard Home blocks 60% of queries on a $10 stick — here is the setup and where Pi-hole still wins."><link rel="canonical" href="https://vestfm.github.io/blog/adguard-home-vs-pihole/"><meta name="keywords" content="adguard home vs pihole, self host adguard home, dns ad blocker, adguard home docker"><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:type" content="article"><meta property="og:title" content="AdGuard Home vs Pi-hole: Which DNS Blocker to Self-Host — Selfhost Stack"><meta property="og:description" content="One is a single Go binary, the other a PHP stack. AdGuard Home blocks 60% of queries on a $10 stick — here is the setup and where Pi-hole still wins."><meta property="og:url" content="https://vestfm.github.io/blog/adguard-home-vs-pihole/"><meta property="og:image" content="https://vestfm.github.io/og-default.png"><meta property="og:site_name" content="Selfhost Stack"><meta property="og:locale" content="en_US"><meta property="article:published_time" content="2026-12-01T00:00:00.000Z"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AdGuard Home vs Pi-hole: Which DNS Blocker to Self-Host — Selfhost Stack"><meta name="twitter:description" content="One is a single Go binary, the other a PHP stack. AdGuard Home blocks 60% of queries on a $10 stick — here is the setup and where Pi-hole still wins."><meta name="twitter:image" content="https://vestfm.github.io/og-default.png"><link rel="alternate" type="application/rss+xml" title="Selfhost Stack" href="https://vestfm.github.io/rss.xml"><link rel="sitemap" type="application/xml" href="https://vestfm.github.io/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Selfhost Stack","url":"https://vestfm.github.io/","potentialAction":{"@type":"SearchAction","target":"https://vestfm.github.io/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AdGuard Home vs Pi-hole: Which DNS Blocker to Self-Host — Selfhost Stack","description":"One is a single Go binary, the other a PHP stack. AdGuard Home blocks 60% of queries on a $10 stick — here is the setup and where Pi-hole still wins.","image":"https://vestfm.github.io/og-default.png","datePublished":"2026-12-01T00:00:00.000Z","dateModified":"2026-12-01T00:00:00.000Z","author":{"@type":"Person","name":"Your Name"},"publisher":{"@type":"Organization","name":"Selfhost Stack"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://vestfm.github.io/blog/adguard-home-vs-pihole/"},"keywords":"adguard home vs pihole, self host adguard home, dns ad blocker, adguard home docker"}</script><style>:root{--fg: #1a1a1a;--fg-muted: #666;--bg: #fff;--border: #e5e5e5;--accent: #185fa5;--code-bg: #f6f6f6;--max: 720px}@media(prefers-color-scheme:dark){:root{--fg: #e8e8e8;--fg-muted: #999;--bg: #16161a;--border: #2c2c32;--accent: #7fb3e3;--code-bg: #1f1f25}}*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,system-ui,sans-serif;font-size:17px;line-height:1.75;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body{margin:0}.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}.site-header{border-bottom:1px solid var(--border);padding:18px 0;margin-bottom:48px}.site-header .wrap{display:flex;justify-content:space-between;align-items:center;max-width:960px}.brand{font-weight:600;font-size:17px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.site-header nav{display:flex;gap:20px}.site-header nav a{color:var(--fg-muted);text-decoration:none;font-size:14px}.site-header nav a:hover{color:var(--fg)}main{min-height:60vh;padding-bottom:80px}h1{font-size:34px;line-height:1.25;letter-spacing:-.025em;margin:0 0 18px;font-weight:600}h2{font-size:23px;line-height:1.35;margin:44px 0 14px;letter-spacing:-.015em;font-weight:600}h3{font-size:18px;margin:30px 0 10px;font-weight:600}p{margin:0 0 20px}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{text-decoration-color:currentColor}ul,ol{padding-left:22px;margin:0 0 18px}li{margin-bottom:6px}blockquote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--border);color:var(--fg-muted)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--code-bg);padding:2px 5px;border-radius:3px}pre{background:var(--code-bg);padding:16px;border-radius:6px;overflow-x:auto;margin:0 0 20px}pre code{background:none;padding:0}img{max-width:100%;height:auto;border-radius:4px}hr{border:none;border-top:1px solid var(--border);margin:40px 0}table{width:100%;border-collapse:collapse;margin:28px 0;font-size:15px;line-height:1.5}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}th{font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--fg-muted);background:var(--code-bg)}tr:last-child td{border-bottom:none}tbody tr:hover{background:var(--code-bg)}@media(max-width:620px){table{font-size:13px}th,td{padding:8px 9px}}.site-footer{border-top:1px solid var(--border);padding:32px 0;margin-top:72px;color:var(--fg-muted);font-size:13px}.site-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:960px}.site-footer p{margin:0}.stat-sep{margin:0 6px;color:var(--border)}.site-footer nav{display:flex;gap:18px}.site-footer nav a{color:var(--fg-muted);text-decoration:none}.site-footer nav a:hover{color:var(--fg)}.post-meta{color:var(--fg-muted);font-size:13px;margin-bottom:32px}.post-list{list-style:none;padding:0}.post-list li{padding:18px 0;border-bottom:1px solid var(--border)}.post-list h2{margin:0 0 4px;font-size:18px}.post-list a{text-decoration:none;color:var(--fg)}.post-list a:hover{color:var(--accent)}.post-list p{margin:0;color:var(--fg-muted);font-size:14px}
+.breadcrumb[data-astro-cid-7jjqptxk]{font-size:13px;color:var(--fg-muted);margin-bottom:20px}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{color:var(--fg-muted);text-decoration:none}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{color:var(--accent)}.breadcrumb[data-astro-cid-7jjqptxk] span[data-astro-cid-7jjqptxk]{margin:0 4px}.post-head[data-astro-cid-7jjqptxk]{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.pill[data-astro-cid-7jjqptxk]{display:inline-block;font-size:12px;font-weight:500;padding:3px 11px;border-radius:100px;background:var(--code-bg);color:var(--fg-muted);border:1px solid var(--border)}.meta-sep[data-astro-cid-7jjqptxk]{font-size:13px;color:var(--fg-muted);display:flex;align-items:center;gap:8px}.dot[data-astro-cid-7jjqptxk]{color:var(--border)}.toc[data-astro-cid-7jjqptxk]{margin:34px 0 44px;padding:22px 26px;background:var(--code-bg);border-radius:8px;border:1px solid var(--border)}.toc-title[data-astro-cid-7jjqptxk]{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);margin:0 0 14px}.toc[data-astro-cid-7jjqptxk] ol[data-astro-cid-7jjqptxk]{margin:0;padding-left:18px;font-size:15px;line-height:1.95}.toc[data-astro-cid-7jjqptxk] li[data-astro-cid-7jjqptxk]{margin:0}.toc[data-astro-cid-7jjqptxk] li[data-astro-cid-7jjqptxk].sub{margin-left:16px;font-size:14px}.toc[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{color:var(--fg);text-decoration:none}.toc[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{color:var(--accent)}.author-card[data-astro-cid-7jjqptxk]{display:flex;gap:18px;margin-top:68px;padding-top:34px;border-top:1px solid var(--border)}.avatar[data-astro-cid-7jjqptxk]{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600}.author-body[data-astro-cid-7jjqptxk] strong[data-astro-cid-7jjqptxk]{font-size:15px}.author-body[data-astro-cid-7jjqptxk] p[data-astro-cid-7jjqptxk]{margin:7px 0 0;font-size:14px;line-height:1.65;color:var(--fg-muted)}.related[data-astro-cid-7jjqptxk]{margin-top:64px;padding-top:32px;border-top:1px solid var(--border)}.related[data-astro-cid-7jjqptxk] h2[data-astro-cid-7jjqptxk]{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-muted)}
+</style></head> <body> <header class="site-header"> <div class="wrap"> <a href="/" class="brand">Selfhost Stack</a> <nav> <a href="/blog/">Articles</a> <a href="/about/">About</a> <a href="/rss.xml">RSS</a> </nav> </div> </header> <main class="wrap">  <nav class="breadcrumb" aria-label="Breadcrumb" data-astro-cid-7jjqptxk> <a href="/" data-astro-cid-7jjqptxk>Home</a> <span data-astro-cid-7jjqptxk>/</span> <a href="/blog/" data-astro-cid-7jjqptxk>Articles</a> <span data-astro-cid-7jjqptxk>/</span> <span data-astro-cid-7jjqptxk>Tutorial</span> </nav> <article data-astro-cid-7jjqptxk> <div class="post-head" data-astro-cid-7jjqptxk> <span class="pill" data-astro-cid-7jjqptxk>Tutorial</span> <span class="meta-sep" data-astro-cid-7jjqptxk> <time datetime="2026-12-01T00:00:00.000Z" data-astro-cid-7jjqptxk> December 1, 2026 </time> <span class="dot" data-astro-cid-7jjqptxk>·</span> 6 min read
+</span> </div> <h1 data-astro-cid-7jjqptxk>AdGuard Home vs Pi-hole: Which DNS Blocker to Self-Host</h1> <nav class="toc" aria-label="Table of contents" data-astro-cid-7jjqptxk> <p class="toc-title" data-astro-cid-7jjqptxk>On this page</p> <ol data-astro-cid-7jjqptxk> <li class data-astro-cid-7jjqptxk> <a href="#the-comparison" data-astro-cid-7jjqptxk>The comparison</a> </li><li class data-astro-cid-7jjqptxk> <a href="#why-adguard-home-wins-on-hardware" data-astro-cid-7jjqptxk>Why AdGuard Home wins on hardware</a> </li><li class data-astro-cid-7jjqptxk> <a href="#deploying-it" data-astro-cid-7jjqptxk>Deploying it</a> </li><li class="sub" data-astro-cid-7jjqptxk> <a href="#the-port-53-conflict" data-astro-cid-7jjqptxk>The port 53 conflict</a> </li><li class data-astro-cid-7jjqptxk> <a href="#configuring-the-filter" data-astro-cid-7jjqptxk>Configuring the filter</a> </li><li class data-astro-cid-7jjqptxk> <a href="#pointing-devices-at-it" data-astro-cid-7jjqptxk>Pointing devices at it</a> </li><li class data-astro-cid-7jjqptxk> <a href="#verifying-it-works" data-astro-cid-7jjqptxk>Verifying it works</a> </li><li class data-astro-cid-7jjqptxk> <a href="#where-pi-hole-still-wins" data-astro-cid-7jjqptxk>Where Pi-hole still wins</a> </li><li class data-astro-cid-7jjqptxk> <a href="#frequently-asked-questions" data-astro-cid-7jjqptxk>Frequently asked questions</a> </li> </ol> </nav> <div class="prose" data-astro-cid-7jjqptxk> <p><strong>Short answer:</strong> AdGuard Home for most people. It is a single binary, ships encrypted DNS (DoH/DoT/DoQ) built in, and runs in 40 MB. Pi-hole wins if you want the larger community and third-party blocklist ecosystem, or if you already run PHP on the same box.</p>
+<p>Both block ads at the DNS level — before the request leaves your network, so they work on every device including smart TVs and apps that ignore browser ad blockers. The difference is in what surrounds that core function.</p>
+<h2 id="the-comparison">The comparison</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>AdGuard Home</th>
+<th>Pi-hole</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written in</td>
+<td>Go</td>
+<td>PHP + dnsmasq</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Single binary or Docker</td>
+<td>Docker (multiple containers)</td>
+</tr>
+<tr>
+<td>Memory (idle)</td>
+<td>~40–80 MB</td>
+<td>~150–300 MB</td>
+</tr>
+<tr>
+<td>Built-in DoH/DoT/DoQ</td>
+<td>Yes</td>
+<td>Needs a separate resolver</td>
+</tr>
+<tr>
+<td>Built-in DHCP server</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Web UI</td>
+<td>Included</td>
+<td>Included (lighttpd + PHP)</td>
+</tr>
+<tr>
+<td>Per-client settings</td>
+<td>Yes, with client IDs</td>
+<td>Limited</td>
+</tr>
+<tr>
+<td>Blocklist format</td>
+<td>AdGuard + hosts + domains</td>
+<td>hosts + domains</td>
+</tr>
+<tr>
+<td>Ecosystem</td>
+<td>Smaller</td>
+<td>Large, thousands of lists</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-adguard-home-wins-on-hardware">Why AdGuard Home wins on hardware</h2>
+<p>The memory difference is not cosmetic. Pi-hole runs dnsmasq, lighttpd, PHP-FPM, and a database. That stack is roughly 200 MB before it blocks anything.</p>
+<p>AdGuard Home is one statically-linked Go binary. It idles around 40 MB with a 200,000-entry blocklist loaded, and — this is the part that matters — <strong>memory does not scale with blocklist size</strong>. A 2-million-entry list costs almost the same as a 20,000-entry one.</p>
+<p>That is why a $10 OpenStick with 512 MB of RAM can run AdGuard Home comfortably, while Pi-hole on the same device would consume half the available memory before you added a second service. The <a href="/blog/openstick-10-dollar-homelab/">OpenStick homelab write-up</a> runs exactly this setup and reports <strong>60% of DNS queries blocked</strong> after loading a few lists.</p>
+<h2 id="deploying-it">Deploying it</h2>
+<p>You need a machine with a static LAN IP. A $5 VPS works if you only want filtering on the go, but for home-wide blocking you want something on your local network — a Raspberry Pi, an old thin client, or the router itself.</p>
+<p>Docker Compose:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">services</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  adguardhome</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    image</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">adguard/adguardhome:latest</span></span>
+<span class="line"><span style="color:#85E89D">    container_name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">adguardhome</span></span>
+<span class="line"><span style="color:#85E89D">    restart</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">unless-stopped</span></span>
+<span class="line"><span style="color:#85E89D">    ports</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">"53:53/tcp"</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">"53:53/udp"</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">"3000:3000/tcp"</span></span>
+<span class="line"><span style="color:#85E89D">    volumes</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">./work:/opt/adguardhome/work</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">./conf:/opt/adguardhome/conf</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> /opt/adguardhome</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> /opt/adguardhome</span></span>
+<span class="line"><span style="color:#6A737D"># save the compose file above as docker-compose.yml</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> up</span><span style="color:#79B8FF"> -d</span></span></code></pre>
+<p>Open <code>http://YOUR-SERVER-IP:3000</code> for the setup wizard. It asks for the admin interface port (keep 3000 or move to 80) and a username/password. When it finishes, the wizard moves the admin UI to port 80 by default — the container restarts.</p>
+<h3 id="the-port-53-conflict">The port 53 conflict</h3>
+<p>On Ubuntu, <code>systemd-resolved</code> already listens on port 53. The container will fail to start with:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Error starting userland proxy: listen tcp4 0.0.0.0:53: bind: address already in use</span></span></code></pre>
+<p>Three ways out, in order of preference:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D"># Option 1: disable systemd-resolved and point the host at AdGuard itself</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> systemctl</span><span style="color:#9ECBFF"> disable</span><span style="color:#79B8FF"> --now</span><span style="color:#9ECBFF"> systemd-resolved</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> rm</span><span style="color:#9ECBFF"> /etc/resolv.conf</span></span>
+<span class="line"><span style="color:#79B8FF">echo</span><span style="color:#9ECBFF"> "nameserver 127.0.0.1"</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> sudo</span><span style="color:#9ECBFF"> tee</span><span style="color:#9ECBFF"> /etc/resolv.conf</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D"># Option 2: keep systemd-resolved but move it off port 53</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> sed</span><span style="color:#79B8FF"> -i</span><span style="color:#9ECBFF"> 's/#DNSStubListener=yes/DNSStubListener=no/'</span><span style="color:#9ECBFF"> /etc/systemd/resolved.conf</span></span>
+<span class="line"><span style="color:#B392F0">sudo</span><span style="color:#9ECBFF"> systemctl</span><span style="color:#9ECBFF"> restart</span><span style="color:#9ECBFF"> systemd-resolved</span></span></code></pre>
+<p>Option 2 is safer if you are not confident about DNS recovery — if you break <code>resolv.conf</code> on a remote VPS, you lose name resolution and have to fix it through the provider’s console.</p>
+<h2 id="configuring-the-filter">Configuring the filter</h2>
+<p>Two settings decide whether this works well.</p>
+<p><strong>Upstream DNS.</strong> Settings → DNS settings. Use encrypted upstreams, not plain IPs:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>https://dns.cloudflare.com/dns-query</span></span>
+<span class="line"><span>https://dns.google/dns-query</span></span></code></pre>
+<p>AdGuard Home will race them and use the fastest. Avoid mixing in your ISP’s resolver — it may return different results and break the caching.</p>
+<p><strong>Blocklists.</strong> Filters → DNS blocklists → Add blocklist → Choose from list. Three lists cover most cases without over-blocking:</p>
+<table>
+<thead>
+<tr>
+<th>List</th>
+<th>Entries</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AdGuard DNS filter</td>
+<td>~150k</td>
+<td>Ads and trackers, low false-positive rate</td>
+</tr>
+<tr>
+<td>OISD Basic</td>
+<td>~50k</td>
+<td>Curated, aggressive about not breaking sites</td>
+</tr>
+<tr>
+<td>HaGeZi Multi Normal</td>
+<td>~200k</td>
+<td>Comprehensive, updated daily</td>
+</tr>
+</tbody>
+</table>
+<p>Start with just OISD Basic. Add more only if ads still get through — every additional list increases the chance of breaking a legitimate site, and debugging “why does this app not work” is much harder than adding a list later.</p>
+<h2 id="pointing-devices-at-it">Pointing devices at it</h2>
+<p><strong>Router-level (best):</strong> set your router’s DHCP DNS server to the AdGuard IP. Every device on the network uses it automatically. On most consumer routers this is under LAN → DHCP Server.</p>
+<p><strong>Per-device:</strong> set DNS manually in the device’s network settings. Useful for testing before committing the whole network.</p>
+<p><strong>Do not do both badly.</strong> If the router hands out the AdGuard IP but the AdGuard box itself uses the router as its upstream, you create a DNS loop and nothing resolves. AdGuard’s upstream must be a public resolver, never the router.</p>
+<h2 id="verifying-it-works">Verifying it works</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D"># Should return 0.0.0.0 for a known ad domain</span></span>
+<span class="line"><span style="color:#B392F0">nslookup</span><span style="color:#9ECBFF"> doubleclick.net</span><span style="color:#79B8FF"> 192.168.1.10</span></span></code></pre>
+<p>If it returns <code>0.0.0.0</code> or <code>::</code>, blocking works. Then check the dashboard: Query Log shows every request, and the top blocked domains tell you what your devices are phoning home to.</p>
+<p>A realistic first-day number is 15–30% blocked. The 60% figure from the OpenStick write-up comes after weeks of accumulated blocklists and a network full of IoT devices.</p>
+<h2 id="where-pi-hole-still-wins">Where Pi-hole still wins</h2>
+<p><strong>Community and lists.</strong> Pi-hole has been around since 2015 and the blocklist ecosystem is much larger. If you want a niche list for a specific region or ad network, someone has published it for Pi-hole.</p>
+<p><strong>Regex filtering.</strong> Pi-hole’s regex support is more powerful and better documented.</p>
+<p><strong>Existing PHP infrastructure.</strong> If you already run a web server with PHP, Pi-hole adds almost nothing to your stack.</p>
+<p><strong>Raspberry Pi tutorials.</strong> Every Raspberry Pi ad-blocking tutorial online assumes Pi-hole. If you are following one, use Pi-hole.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>Does this slow down my internet?</strong>
+The first query adds 10–30 ms while it resolves upstream. Everything after that is cached locally and returns in under 1 ms. Browsing feels faster, not slower, because ad domains fail instantly instead of loading.</p>
+<p><strong>Can I use it on a VPS instead of local hardware?</strong>
+Yes, but every DNS query leaves your network. That works fine for filtering but adds latency and means your ISP sees all your lookups. Local hardware is better if you have it.</p>
+<p><strong>What happens when the AdGuard box goes down?</strong>
+Nothing resolves, and the whole network loses internet. Set a secondary DNS on your router pointing at <code>1.1.1.1</code> as a fallback — AdGuard will be skipped automatically when it is unreachable.</p>
+<p><strong>Does it block YouTube ads?</strong>
+No. YouTube serves ads from the same domain as the video, so DNS blocking cannot separate them. That needs a browser extension or a client-side tool.</p>
+<p><strong>How much RAM for 2 million blocklist entries?</strong>
+Still around 40–60 MB on AdGuard Home. On Pi-hole, roughly 400 MB, because the list is loaded into memory differently.</p>
+<hr>
+<p>If you want to run this on minimal hardware, the <a href="/blog/openstick-10-dollar-homelab/">$10 OpenStick homelab</a> is the cheapest option that works — 40 MB out of 512 MB leaves room for monitoring and a container UI. For anything with a public IP or a database, <a href="/blog/self-host-immich-vps/">a $5 VPS</a> is the better base.</p> </div> <div class="author-card" data-astro-cid-7jjqptxk> <div class="avatar" aria-hidden="true" data-astro-cid-7jjqptxk>S</div> <div class="author-body" data-astro-cid-7jjqptxk> <strong data-astro-cid-7jjqptxk>Selfhost Stack</strong> <p data-astro-cid-7jjqptxk>
+Every guide here is written after running the service for at least two
+          weeks on hardware under €100. If a command in this article did not work
+          on your setup, <a href="/contact/" data-astro-cid-7jjqptxk>send the error</a> — it usually
+          identifies the cause immediately.
+</p> </div> </div> </article> <aside class="related" data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk>Related articles</h2> <ul class="post-list" data-astro-cid-7jjqptxk> <li data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk><a href="/blog/self-host-google-timeline-dawarich/" data-astro-cid-7jjqptxk>Google Deleted Your Timeline. Here&#39;s How to Self-Host It</a></h2> <p data-astro-cid-7jjqptxk>Google moved Location History to your phone, and switching devices wipes it. Dawarich imports your Takeout export and keeps tracking on your own server.</p> </li><li data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk><a href="/blog/self-host-immich-vps/" data-astro-cid-7jjqptxk>How to Self-Host Immich on a $5 VPS (2026 Guide)</a></h2> <p data-astro-cid-7jjqptxk>Full walkthrough: provision a VPS, install Immich with Docker Compose, add a domain with automatic SSL, and connect your phone. About 30 minutes end to end.</p> </li><li data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk><a href="/blog/vaultwarden-self-hosted-password-manager/" data-astro-cid-7jjqptxk>Vaultwarden: Self-Hosted Bitwarden in 200 MB of RAM</a></h2> <p data-astro-cid-7jjqptxk>The official Bitwarden server needs 4 GB. Vaultwarden does the same job in 200 MB and works with the official apps. Setup, security hardening, and backup.</p> </li> </ul> </aside> </main> <footer class="site-footer"> <div class="wrap"> <p>
+&copy; 2026 Selfhost Stack <span id="busuanzi_container_site_pv" style="display:none"> <span class="stat-sep">·</span> <span id="busuanzi_value_site_pv">0</span> views
+</span> </p> <nav> <a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy/">Privacy</a> </nav> </div> </footer> <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> </body> </html>  
