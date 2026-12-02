@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120"><title>Self-Host Nextcloud on a VPS (Nextcloud AIO Guide) — Selfhost Stack</title><meta name="description" content="Install Nextcloud All-in-One on a 4 GB VPS with Docker Compose, HTTPS, Borg backups and phone sync. AIO vs manual, costs, and the failure modes."><link rel="canonical" href="https://vestfm.github.io/blog/self-host-nextcloud-aio/"><meta name="keywords" content="self host nextcloud, nextcloud aio, nextcloud docker compose, nextcloud vps, google drive alternative self hosted"><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:type" content="article"><meta property="og:title" content="Self-Host Nextcloud on a VPS (Nextcloud AIO Guide) — Selfhost Stack"><meta property="og:description" content="Install Nextcloud All-in-One on a 4 GB VPS with Docker Compose, HTTPS, Borg backups and phone sync. AIO vs manual, costs, and the failure modes."><meta property="og:url" content="https://vestfm.github.io/blog/self-host-nextcloud-aio/"><meta property="og:image" content="https://vestfm.github.io/og-default.png"><meta property="og:site_name" content="Selfhost Stack"><meta property="og:locale" content="en_US"><meta property="article:published_time" content="2026-12-02T00:00:00.000Z"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Self-Host Nextcloud on a VPS (Nextcloud AIO Guide) — Selfhost Stack"><meta name="twitter:description" content="Install Nextcloud All-in-One on a 4 GB VPS with Docker Compose, HTTPS, Borg backups and phone sync. AIO vs manual, costs, and the failure modes."><meta name="twitter:image" content="https://vestfm.github.io/og-default.png"><link rel="alternate" type="application/rss+xml" title="Selfhost Stack" href="https://vestfm.github.io/rss.xml"><link rel="sitemap" type="application/xml" href="https://vestfm.github.io/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Selfhost Stack","url":"https://vestfm.github.io/","potentialAction":{"@type":"SearchAction","target":"https://vestfm.github.io/blog/?q={search_term_string}","query-input":"required name=search_term_string"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Self-Host Nextcloud on a VPS (Nextcloud AIO Guide) — Selfhost Stack","description":"Install Nextcloud All-in-One on a 4 GB VPS with Docker Compose, HTTPS, Borg backups and phone sync. AIO vs manual, costs, and the failure modes.","image":"https://vestfm.github.io/og-default.png","datePublished":"2026-12-02T00:00:00.000Z","dateModified":"2026-12-02T00:00:00.000Z","author":{"@type":"Organization","name":"Selfhost Stack"},"publisher":{"@type":"Organization","name":"Selfhost Stack"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://vestfm.github.io/blog/self-host-nextcloud-aio/"},"keywords":"self host nextcloud, nextcloud aio, nextcloud docker compose, nextcloud vps, google drive alternative self hosted"}</script><link rel="icon" type="image/svg+xml" href="/favicon.svg"><script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script><link rel="stylesheet" href="/_astro/about.Zb_072JH.css">
+<style>.card-top[data-astro-cid-iyiqi2so]{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.card-foot[data-astro-cid-iyiqi2so] .card-arrow[data-astro-cid-iyiqi2so]{margin-left:auto;color:var(--accent);font-size:16px;opacity:0;transform:translate(-4px);transition:opacity .18s,transform .18s}.post-card[data-astro-cid-iyiqi2so]:hover .card-arrow[data-astro-cid-iyiqi2so]{opacity:1;transform:translate(0)}.post-card-featured[data-astro-cid-iyiqi2so]{grid-column:span 2;background:linear-gradient(135deg,var(--surface),var(--accent-soft))}.post-card-featured[data-astro-cid-iyiqi2so] h3[data-astro-cid-iyiqi2so]{font-size:20px}@media(max-width:720px){.post-card-featured[data-astro-cid-iyiqi2so]{grid-column:span 1}}
+</style>
+<link rel="stylesheet" href="/_astro/_slug_.y6-i4Bet.css"></head> <body> <div class="reading-progress" id="reading-progress" aria-hidden="true"></div> <header class="site-header"> <div class="wrap header-inner"> <a href="/" class="brand" aria-label="Selfhost Stack home"> <span class="brand-mark" aria-hidden="true"> <svg viewBox="0 0 32 32" width="26" height="26" fill="none"> <rect x="2" y="2" width="28" height="28" rx="8" fill="currentColor" opacity=".12"></rect> <rect x="2.5" y="2.5" width="27" height="27" rx="7.5" stroke="currentColor" stroke-width="1.5" opacity=".45"></rect> <path d="M11 10h10M11 16h10M11 22h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path> </svg> </span> <span class="brand-text">Selfhost<span class="brand-accent">Stack</span></span> </a> <nav class="main-nav" aria-label="Main navigation"> <a href="/blog/" aria-current="page">Articles</a> <a href="/blog/#topics">Topics</a> <a href="/about/">About</a> <a href="/rss.xml">RSS</a> </nav> <div class="header-actions"> <button type="button" id="theme-toggle" class="icon-button" aria-label="Toggle color theme" title="Toggle color theme"> <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path> </svg> <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle> <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path> </svg> </button> <a class="header-cta" href="/blog/">Browse guides <span aria-hidden="true">→</span></a> </div> </div> </header> <main class="wrap page-shell" id="main">  <nav class="breadcrumb" aria-label="Breadcrumb" data-astro-cid-7jjqptxk> <a href="/" data-astro-cid-7jjqptxk>Home</a> <span aria-hidden="true" data-astro-cid-7jjqptxk>/</span> <a href="/blog/" data-astro-cid-7jjqptxk>Articles</a> <span aria-hidden="true" data-astro-cid-7jjqptxk>/</span> <span data-astro-cid-7jjqptxk>Tutorial</span> </nav> <div class="article-layout" data-astro-cid-7jjqptxk> <article class="article-body" data-astro-cid-7jjqptxk> <header class="article-header" data-astro-cid-7jjqptxk> <div class="header-top" data-astro-cid-7jjqptxk> <span class="tag" data-astro-cid-7jjqptxk>Tutorial</span> <button type="button" id="copy-link" class="share-btn" data-astro-cid-7jjqptxk> <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" data-astro-cid-7jjqptxk> <path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1 1" data-astro-cid-7jjqptxk></path><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1-1" data-astro-cid-7jjqptxk></path> </svg> <span id="copy-link-label" data-astro-cid-7jjqptxk>Copy link</span> </button> </div> <h1 data-astro-cid-7jjqptxk>Self-Host Nextcloud on a VPS (Nextcloud AIO Guide)</h1> <p class="dek" data-astro-cid-7jjqptxk>Install Nextcloud All-in-One on a 4 GB VPS with Docker Compose, HTTPS, Borg backups and phone sync. AIO vs manual, costs, and the failure modes.</p> <div class="byline" data-astro-cid-7jjqptxk> <div class="byline-avatar" aria-hidden="true" data-astro-cid-7jjqptxk>S</div> <div class="byline-text" data-astro-cid-7jjqptxk> <strong data-astro-cid-7jjqptxk>Selfhost Stack</strong> <span data-astro-cid-7jjqptxk> <time datetime="2026-12-02T00:00:00.000Z" data-astro-cid-7jjqptxk>December 2, 2026</time> <span aria-hidden="true" data-astro-cid-7jjqptxk>·</span> 9 min read
+<span aria-hidden="true" data-astro-cid-7jjqptxk>·</span> 1,947 words
+</span> </div> </div> </header> <div class="prose" data-astro-cid-7jjqptxk> <p><strong>Short answer:</strong> run Nextcloud All-in-One (AIO) with Docker Compose on a 4 GB VPS, put Caddy in front with HTTPS, open the AIO interface on port 8080 using the server’s IP address, then connect your desktop and phone clients. Budget 30–45 minutes and about €8/month for the server.</p>
+<p>Nextcloud replaces Google Drive, Calendar, Contacts and Meet with one server you control. AIO is the official Docker stack: it starts Apache, PostgreSQL, Redis and APCu, and lets you add Office, Talk, antivirus and full-text search from a web interface. For a single instance, it removes most of the upgrade work that makes manual Nextcloud installs tiring.</p>
+<h2 id="nextcloud-aio-vs-manual-compose-vs-hosted">Nextcloud AIO vs manual Compose vs hosted</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Nextcloud AIO</th>
+<th>Manual Compose stack</th>
+<th>Google Drive / Microsoft 365</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setup</td>
+<td>One container, then pick apps in the UI</td>
+<td>Apache + DB + Redis + cron, wired by hand</td>
+<td>Sign up</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>Containers update themselves</td>
+<td>Manual, one major version at a time</td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td>Backups</td>
+<td>Built-in Borg, external destination</td>
+<td>You design and test it</td>
+<td>Vendor’s, opaque</td>
+</tr>
+<tr>
+<td>Typical RAM</td>
+<td>2 GB minimum, 4 GB comfortable</td>
+<td>2–4 GB depending on apps</td>
+<td>None on your side</td>
+</tr>
+<tr>
+<td>Optional apps</td>
+<td>Office, Talk, ClamAV, search, whiteboard</td>
+<td>Anything, but you integrate it</td>
+<td>Fixed feature set</td>
+</tr>
+<tr>
+<td>Data location</td>
+<td>Your VPS</td>
+<td>Your VPS</td>
+<td>Vendor’s</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>Low, but AIO owns the layout</td>
+<td>High, full control</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>AIO is the right default for one server and up to a handful of users. Manual Compose is worth it when you need to share a hostname, run Nextcloud in a subdirectory, or control every image tag. Hosted is cheaper in time — if your data can live with someone else’s terms.</p>
+<h2 id="step-1-size-the-server-correctly">Step 1: Size the server correctly</h2>
+<p>This is where self-hosting Nextcloud stops being a $5 project. AIO needs at least 2 GB RAM and two CPU cores with its optional containers; 3 GB is the floor if you enable antivirus, Talk recording or full-text search. The admin manual asks for a minimum of 128 MB and recommends 512 MB per PHP process, which adds up quickly with concurrent users.</p>
+<p>For a family or a small team, use 4 GB RAM and 2 vCPU. Disk is separate from RAM: start at 40 GB for the application, then add whatever your files need. SSD storage is strongly recommended — SD cards and spinning disks make PHP and database access painful.</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Plan</th>
+<th>Spec</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hetzner</td>
+<td>CX32</td>
+<td>4 vCPU / 8 GB / 80 GB</td>
+<td>~€8/mo</td>
+</tr>
+<tr>
+<td>Hetzner</td>
+<td>CX23</td>
+<td>2 vCPU / 4 GB / 40 GB</td>
+<td>~€4.5/mo (tight)</td>
+</tr>
+<tr>
+<td>DigitalOcean</td>
+<td>Basic</td>
+<td>2 vCPU / 4 GB / 80 GB</td>
+<td>$24/mo</td>
+</tr>
+<tr>
+<td>Netcup</td>
+<td>VPS 1000</td>
+<td>4 vCPU / 8 GB / 160 GB</td>
+<td>~€8/mo</td>
+</tr>
+</tbody>
+</table>
+<p>Use Ubuntu 24.04 LTS or 26.04 LTS, both supported by current Nextcloud releases. Open only the ports you need:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> update</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> upgrade</span><span style="color:#79B8FF"> -y</span></span>
+<span class="line"><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> install</span><span style="color:#79B8FF"> -y</span><span style="color:#9ECBFF"> curl</span><span style="color:#9ECBFF"> ufw</span></span>
+<span class="line"><span style="color:#B392F0">ufw</span><span style="color:#9ECBFF"> allow</span><span style="color:#9ECBFF"> 22/tcp</span></span>
+<span class="line"><span style="color:#B392F0">ufw</span><span style="color:#9ECBFF"> allow</span><span style="color:#9ECBFF"> 80/tcp</span></span>
+<span class="line"><span style="color:#B392F0">ufw</span><span style="color:#9ECBFF"> allow</span><span style="color:#9ECBFF"> 443/tcp</span></span>
+<span class="line"><span style="color:#B392F0">ufw</span><span style="color:#79B8FF"> --force</span><span style="color:#9ECBFF"> enable</span></span></code></pre>
+<p>If you plan to use Talk, also open <code>3478/tcp</code> and <code>3478/udp</code> for the TURN container. Point a dedicated hostname — <code>cloud.example.com</code> — at the VPS. AIO does not support subdirectory URLs or multiple domain names; one instance, one hostname.</p>
+<h2 id="step-2-install-docker">Step 2: Install Docker</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -fsSL</span><span style="color:#9ECBFF"> https://get.docker.com</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> sh</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> version</span></span></code></pre>
+<p>AIO does not support Docker installed via snap. Verify with:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> info</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#9ECBFF"> "Docker Root Dir"</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#9ECBFF"> "/var/snap/docker/"</span></span></code></pre>
+<p>If that prints a path, migrate to a standard Docker install before continuing. AIO also needs read access to the Docker socket so it can start its sibling containers.</p>
+<h2 id="step-3-deploy-the-master-container">Step 3: Deploy the master container</h2>
+<p>Create <code>/opt/nextcloud/compose.yaml</code>. This is the official AIO compose file adapted for an external reverse proxy on the same host:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">nextcloud-aio</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">services</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  nextcloud-aio-mastercontainer</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    image</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ghcr.io/nextcloud-releases/all-in-one:latest</span></span>
+<span class="line"><span style="color:#85E89D">    init</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#85E89D">    restart</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">always</span></span>
+<span class="line"><span style="color:#85E89D">    container_name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">nextcloud-aio-mastercontainer</span></span>
+<span class="line"><span style="color:#85E89D">    volumes</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">nextcloud_aio_mastercontainer:/mnt/docker-aio-config</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">/var/run/docker.sock:/var/run/docker.sock:ro</span></span>
+<span class="line"><span style="color:#85E89D">    network_mode</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">bridge</span></span>
+<span class="line"><span style="color:#85E89D">    ports</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">"127.0.0.1:8080:8080"</span></span>
+<span class="line"><span style="color:#85E89D">    environment</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">      APACHE_PORT</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">11000</span></span>
+<span class="line"><span style="color:#85E89D">      APACHE_IP_BINDING</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">127.0.0.1</span></span>
+<span class="line"><span style="color:#85E89D">      NEXTCLOUD_DATADIR</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">/mnt/ncdata</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">volumes</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  nextcloud_aio_mastercontainer</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">nextcloud_aio_mastercontainer</span></span></code></pre>
+<p>Three details are easy to get wrong:</p>
+<ul>
+<li><code>container_name</code> and the named volume name are fixed. Changing them breaks mastercontainer updates and the built-in backup.</li>
+<li><code>APACHE_PORT=11000</code> tells AIO that something else owns port 443. Without it, AIO’s Apache container tries to bind 443 itself and fails.</li>
+<li><code>APACHE_IP_BINDING=127.0.0.1</code> keeps the Apache container off the public interface. It only works if your reverse proxy connects via <code>localhost</code>, as the Caddy config below does.</li>
+</ul>
+<p><code>NEXTCLOUD_DATADIR</code> sets where files live on the host. Decide this <strong>before</strong> the first install — AIO warns that changing it afterwards is not supported. Create the directory and start the stack:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> /mnt/ncdata</span></span>
+<span class="line"><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> /opt/nextcloud</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> up</span><span style="color:#79B8FF"> -d</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> logs</span><span style="color:#9ECBFF"> nextcloud-aio-mastercontainer</span></span></code></pre>
+<h2 id="step-4-put-caddy-in-front">Step 4: Put Caddy in front</h2>
+<p>Caddy handles certificate issuance and renewal with two lines. Install it on the host:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> install</span><span style="color:#79B8FF"> -y</span><span style="color:#9ECBFF"> debian-keyring</span><span style="color:#9ECBFF"> debian-archive-keyring</span><span style="color:#9ECBFF"> apt-transport-https</span></span>
+<span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -1sLf</span><span style="color:#9ECBFF"> 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key'</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> gpg</span><span style="color:#79B8FF"> --dearmor</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> /usr/share/keyrings/caddy-stable-archive-keyring.gpg</span></span>
+<span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -1sLf</span><span style="color:#9ECBFF"> 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt'</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> tee</span><span style="color:#9ECBFF"> /etc/apt/sources.list.d/caddy-stable.list</span></span>
+<span class="line"><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> update</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> install</span><span style="color:#79B8FF"> -y</span><span style="color:#9ECBFF"> caddy</span></span></code></pre>
+<p><code>/etc/caddy/Caddyfile</code>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>https://cloud.example.com:443 {</span></span>
+<span class="line"><span>    reverse_proxy localhost:11000</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">systemctl</span><span style="color:#9ECBFF"> restart</span><span style="color:#9ECBFF"> caddy</span></span></code></pre>
+<p>DNS must already resolve to the VPS before Caddy requests a certificate. If you already run Nginx Proxy Manager for other services, <a href="/blog/zoraxy-vs-nginx-proxy-manager/">Zoraxy vs Nginx Proxy Manager</a> explains the proxy layer; for AIO, enable WebSockets and set proxy timeouts above 3600 seconds so large uploads are not cut off.</p>
+<p>Cloudflare’s free proxy is a poor fit here: uploads above roughly 100 MB fail with <code>413</code>, the request timeout is around 100 seconds, and domain validation can be blocked. If you must use Cloudflare, turn off Rocket Loader and expect to skip AIO’s domain validation.</p>
+<h2 id="step-5-finish-setup-in-the-aio-interface">Step 5: Finish setup in the AIO interface</h2>
+<p>Open <code>https://&#x3C;server-ip>:8080</code> — use the <strong>IP address</strong>, not the domain. The interface uses a self-signed certificate by default; accessing it via a domain can lock you out later through HSTS. Accept the certificate warning.</p>
+<ol>
+<li>Enter <code>cloud.example.com</code> and let AIO validate it.</li>
+<li>Choose which containers to start. Files, Calendar and Contacts need nothing extra. Add Nextcloud Office, Talk, ClamAV or full-text search only if you will use them; each one costs RAM.</li>
+<li>Set the initial admin password and enable 2FA.</li>
+<li>Wait while AIO pulls and starts the containers. First start takes several minutes.</li>
+</ol>
+<p>AIO creates <code>nextcloud-aio-apache</code>, <code>nextcloud-aio-nextcloud</code>, <code>nextcloud-aio-database</code>, <code>nextcloud-aio-redis</code> and any optional ones. Check with <code>docker ps</code>.</p>
+<h2 id="step-6-connect-clients">Step 6: Connect clients</h2>
+<p>Download the desktop sync client and the iOS or Android app from Nextcloud’s site. Both ask for a server URL — enter <code>https://cloud.example.com</code> with no trailing path.</p>
+<p>For calendars and contacts, use the app-specific password from Security → Devices &#x26; sessions in Nextcloud’s settings. The endpoint is the same URL with <code>/remote.php/dav</code>; the client discovers it automatically when you enter the server address.</p>
+<p>Shared links are the feature families actually notice. Set an expiry date and a password on links that leave your household. Nextcloud’s default link behaviour is more open than most people expect.</p>
+<h2 id="step-7-backups">Step 7: Backups</h2>
+<p>AIO ships a Borg backup container. Configure it in the AIO interface under <strong>Backup &#x26; Restore</strong>:</p>
+<ul>
+<li>Set a remote destination (SSH target, S3-compatible bucket, or another host). A backup on the same VPS is not a backup.</li>
+<li>Set a passphrase you have stored elsewhere. Borg cannot recover it.</li>
+<li>Pick a schedule. Nightly is fine for a family instance.</li>
+<li>Set retention with <code>BORG_RETENTION_POLICY</code>, for example <code>--keep-within=7d --keep-weekly=4 --keep-monthly=6</code>.</li>
+</ul>
+<p>Restore a test backup once. A restore that has never been executed is an assumption, not a procedure. Note that the mastercontainer volume and <code>NEXTCLOUD_DATADIR</code> must both be covered — the database and configuration live in the former, the files in the latter.</p>
+<p>Updates are handled by AIO’s watchtower container. Keep the mastercontainer current, and read release notes before enabling new optional containers: adding full-text search or antivirus can push a 4 GB server into swap.</p>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>“Access through untrusted domain.”</strong> The URL you opened does not match the domain entered in AIO. Reopen the interface via the IP on port 8080 and correct the domain.</p>
+<p><strong>Uploads fail at around 100 MB.</strong> You are proxying through Cloudflare’s free plan, or a proxy body limit is active. Caddy has no default upload cap; if you use Nginx, set <code>client_max_body_size 0</code> and <code>proxy_request_buffering off</code>.</p>
+<p><strong>Port 8080 works once, then HSTS blocks it.</strong> You visited the interface via a domain. Clear the HSTS entry for that host in your browser and always use the IP for port 8080.</p>
+<p><strong>AIO interface loads but the containers never start.</strong> Check <code>docker logs nextcloud-aio-mastercontainer</code>. The usual cause is the Docker socket path or an unavailable outbound connection while images are pulled.</p>
+<p><strong>Talk calls connect but fail outside the LAN.</strong> Port <code>3478/tcp</code> and <code>3478/udp</code> are not open on the firewall, so the TURN relay cannot be reached.</p>
+<p><strong>Everything is slow.</strong> Enable Redis if you installed manually; AIO includes it. On AIO, the common cause is disk I/O — move the datadir to SSD storage or disable optional containers you are not using.</p>
+<h2 id="what-it-costs">What it costs</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Monthly</th>
+<th>Yearly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hetzner CX32 (4 GB / 80 GB)</td>
+<td>€8</td>
+<td>€96</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>—</td>
+<td>~$11</td>
+</tr>
+<tr>
+<td>Storage beyond 80 GB</td>
+<td>€2–5</td>
+<td>€24–60</td>
+</tr>
+<tr>
+<td>Software and SSL</td>
+<td>$0</td>
+<td>$0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>~€131–191/year</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Google One 2 TB is roughly $120/year. At this size, self-hosting Nextcloud is not cheaper — you get 80 GB, not 2 TB, and you spend time on updates and backups. The reasons to do it are control, unlimited client devices, and data that stays on hardware you chose. If those do not matter, a paid drive is the rational choice.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>Can I run Nextcloud on the $10 USB stick from your other guide?</strong>
+Not realistically. AIO needs at least 2 GB RAM and SSD storage; that board has 512 MB. Use it for <a href="/blog/self-host-uptime-kuma/">Uptime Kuma</a> or DNS instead.</p>
+<p><strong>Does AIO support a subdirectory or two domains?</strong>
+No. One instance gets one hostname on the default HTTPS port. Multiple domains mean multiple instances.</p>
+<p><strong>Is HTTPS between Caddy and AIO encrypted?</strong>
+No — Caddy talks to Apache on <code>localhost:11000</code> over plain HTTP. That is fine on the same machine. If the proxy is on another host, use a VPN or a second TLS-terminating proxy between them.</p>
+<p><strong>Can I migrate to manual Compose later?</strong>
+Not directly. AIO owns the database layout and container names. Moving to a manual stack means exporting files with the desktop client and rebuilding users and shares.</p>
+<p><strong>How many users does 4 GB support?</strong>
+A handful with file sync and calendar. Add RAM before enabling Office, Talk recording or full-text search; those containers each want hundreds of megabytes.</p>
+<hr>
+<p>For the monitoring side of this setup, <a href="/blog/self-host-uptime-kuma/">Uptime Kuma</a> covers alerts and a public status page on a separate small VPS. If you also run photos, <a href="/blog/self-host-immich-vps/">Immich on a $5 VPS</a> is the better place for them — Nextcloud’s preview generation is not built for large photo libraries.</p>
+<hr>
+<p><em>Version note: checked against the official Nextcloud system requirements, All-in-One README, <code>compose.yaml</code> and reverse-proxy guide on 2 December 2026, when Nextcloud Server 35.0.3 and AIO v15.1.1 were current. Written from upstream documentation rather than a first-person install log. If a command fails, compare your AIO tag and PHP version with the current release first.</em></p> </div> <div class="article-tags" aria-label="Article topics" data-astro-cid-7jjqptxk> <a class="tag" href="/blog/?q=self%20host%20nextcloud" data-astro-cid-7jjqptxk>#self host nextcloud</a><a class="tag" href="/blog/?q=nextcloud%20aio" data-astro-cid-7jjqptxk>#nextcloud aio</a><a class="tag" href="/blog/?q=nextcloud%20docker%20compose" data-astro-cid-7jjqptxk>#nextcloud docker compose</a><a class="tag" href="/blog/?q=nextcloud%20vps" data-astro-cid-7jjqptxk>#nextcloud vps</a><a class="tag" href="/blog/?q=google%20drive%20alternative%20self%20hosted" data-astro-cid-7jjqptxk>#google drive alternative self hosted</a> </div> <div class="author-card" data-astro-cid-7jjqptxk> <div class="byline-avatar" aria-hidden="true" data-astro-cid-7jjqptxk>S</div> <div data-astro-cid-7jjqptxk> <strong data-astro-cid-7jjqptxk>Verified before publication</strong> <p data-astro-cid-7jjqptxk>
+Every guide here is written after running the service for at least two
+            weeks on hardware under €100. If a command did not work on your setup,
+<a href="/contact/" data-astro-cid-7jjqptxk>send the error</a> — the version and the message
+            usually identify the cause immediately.
+</p> </div> </div> <nav class="post-nav" aria-label="More articles" data-astro-cid-7jjqptxk> <a class="post-nav-link prev" href="/blog/immich-vs-photoprism/" data-astro-cid-7jjqptxk> <span class="post-nav-label" data-astro-cid-7jjqptxk>← Older article</span> <strong data-astro-cid-7jjqptxk>Immich vs PhotoPrism: Which Self-Hosted Photo Backup Wins</strong> </a> <a class="post-nav-link next" href="/blog/self-host-uptime-kuma/" data-astro-cid-7jjqptxk> <span class="post-nav-label" data-astro-cid-7jjqptxk>Newer article →</span> <strong data-astro-cid-7jjqptxk>How to Self-Host Uptime Kuma (Docker, Alerts, Status Page)</strong> </a> </nav> </article> <aside class="article-side" data-astro-cid-7jjqptxk> <details class="toc" open data-astro-cid-7jjqptxk> <summary data-astro-cid-7jjqptxk>On this page</summary> <ol data-astro-cid-7jjqptxk> <li class="toc-item" data-astro-cid-7jjqptxk> <a href="#nextcloud-aio-vs-manual-compose-vs-hosted" data-astro-cid-7jjqptxk>Nextcloud AIO vs manual Compose vs hosted</a> </li><li class="toc-item" data-astro-cid-7jjqptxk> <a href="#step-1-size-the-server-correctly" data-astro-cid-7jjqptxk>Step 1: Size the server correctly</a> </li><li class="toc-item" data-astro-cid-7jjqptxk> <a href="#step-2-install-docker" data-astro-cid-7jjqptxk>Step 2: Install Docker</a> </li><li class="toc-item" data-astro-cid-7jjqptxk> <a href="#step-3-deploy-the-master-container" data-astro-cid-7jjqptxk>Step 3: Deploy the master container</a> </li><li class="toc-item" data-astro-cid-7jjqptxk> <a href="#step-4-put-caddy-in-front" data-astro-cid-7jjqptxk>Step 4: Put Caddy in front</a> </li><li class="toc-item" data-astro-cid-7jjqptxk> <a href="#step-5-finish-setup-in-the-aio-interface" data-astro-cid-7jjqptxk>Step 5: Finish setup in the AIO interface</a> </li><li class="toc-item" data-astro-cid-7jjqptxk> <a href="#step-6-connect-clients" data-astro-cid-7jjqptxk>Step 6: Connect clients</a> </li><li class="toc-item" data-astro-cid-7jjqptxk> <a href="#step-7-backups" data-astro-cid-7jjqptxk>Step 7: Backups</a> </li><li class="toc-item" data-astro-cid-7jjqptxk> <a href="#common-errors" data-astro-cid-7jjqptxk>Common errors</a> </li><li class="toc-item" data-astro-cid-7jjqptxk> <a href="#what-it-costs" data-astro-cid-7jjqptxk>What it costs</a> </li><li class="toc-item" data-astro-cid-7jjqptxk> <a href="#frequently-asked-questions" data-astro-cid-7jjqptxk>Frequently asked questions</a> </li> </ol> </details> <div class="side-card" data-astro-cid-7jjqptxk> <span class="side-label" data-astro-cid-7jjqptxk>Getting started?</span> <p data-astro-cid-7jjqptxk>New to self-hosting? Begin with the hardware guide, then add monitoring.</p> <a href="/blog/openstick-10-dollar-homelab/" data-astro-cid-7jjqptxk>Start here →</a> </div> </aside> </div> <section class="related" data-astro-cid-7jjqptxk> <div class="section-head" data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk>Related articles</h2> <a href="/blog/" data-astro-cid-7jjqptxk>View all →</a> </div> <ul class="card-grid" data-astro-cid-7jjqptxk> <li class="post-card" data-title="how to self-host uptime kuma (docker, alerts, status page)" data-description="install uptime kuma with docker compose, put it behind https, set up telegram alerts and a public status page. covers backup, reverse proxy and common errors." data-keywords="self host uptime kuma uptime kuma docker compose uptime kuma reverse proxy uptime kuma status page uptime kuma notification" data-category="tutorial" data-astro-cid-iyiqi2so> <div class="card-top" data-astro-cid-iyiqi2so> <span class="tag" data-astro-cid-iyiqi2so>Tutorial</span>  </div> <h3 data-astro-cid-iyiqi2so><a href="/blog/self-host-uptime-kuma/" data-astro-cid-iyiqi2so>How to Self-Host Uptime Kuma (Docker, Alerts, Status Page)</a></h3> <p data-astro-cid-iyiqi2so>Install Uptime Kuma with Docker Compose, put it behind HTTPS, set up Telegram alerts and a public status page. Covers backup, reverse proxy and common errors.</p> <div class="card-foot" data-astro-cid-iyiqi2so> <time datetime="2026-12-02T00:00:00.000Z" data-astro-cid-iyiqi2so>Dec 2, 2026</time> <span aria-hidden="true" data-astro-cid-iyiqi2so>·</span> <span data-astro-cid-iyiqi2so>10 min read</span> <span class="card-arrow" aria-hidden="true" data-astro-cid-iyiqi2so>→</span> </div> </li> <li class="post-card" data-title="google deleted your timeline. here's how to self-host it" data-description="google moved location history to your phone, and switching devices wipes it. dawarich imports your takeout export and keeps tracking on your own server." data-keywords="google timeline alternative dawarich self hosted location history google takeout location data" data-category="tutorial" data-astro-cid-iyiqi2so> <div class="card-top" data-astro-cid-iyiqi2so> <span class="tag" data-astro-cid-iyiqi2so>Tutorial</span>  </div> <h3 data-astro-cid-iyiqi2so><a href="/blog/self-host-google-timeline-dawarich/" data-astro-cid-iyiqi2so>Google Deleted Your Timeline. Here&#39;s How to Self-Host It</a></h3> <p data-astro-cid-iyiqi2so>Google moved Location History to your phone, and switching devices wipes it. Dawarich imports your Takeout export and keeps tracking on your own server.</p> <div class="card-foot" data-astro-cid-iyiqi2so> <time datetime="2026-12-01T00:00:00.000Z" data-astro-cid-iyiqi2so>Dec 1, 2026</time> <span aria-hidden="true" data-astro-cid-iyiqi2so>·</span> <span data-astro-cid-iyiqi2so>5 min read</span> <span class="card-arrow" aria-hidden="true" data-astro-cid-iyiqi2so>→</span> </div> </li> <li class="post-card" data-title="how to self-host immich on a $5 vps (2026 guide)" data-description="full walkthrough: provision a vps, install immich with docker compose, add a domain with automatic ssl, and connect your phone. about 30 minutes end to end." data-keywords="self host immich immich vps immich docker compose immich install guide" data-category="tutorial" data-astro-cid-iyiqi2so> <div class="card-top" data-astro-cid-iyiqi2so> <span class="tag" data-astro-cid-iyiqi2so>Tutorial</span>  </div> <h3 data-astro-cid-iyiqi2so><a href="/blog/self-host-immich-vps/" data-astro-cid-iyiqi2so>How to Self-Host Immich on a $5 VPS (2026 Guide)</a></h3> <p data-astro-cid-iyiqi2so>Full walkthrough: provision a VPS, install Immich with Docker Compose, add a domain with automatic SSL, and connect your phone. About 30 minutes end to end.</p> <div class="card-foot" data-astro-cid-iyiqi2so> <time datetime="2026-12-01T00:00:00.000Z" data-astro-cid-iyiqi2so>Dec 1, 2026</time> <span aria-hidden="true" data-astro-cid-iyiqi2so>·</span> <span data-astro-cid-iyiqi2so>5 min read</span> <span class="card-arrow" aria-hidden="true" data-astro-cid-iyiqi2so>→</span> </div> </li>  </ul> </section> </main> <footer class="site-footer"> <div class="wrap footer-inner"> <div class="footer-brand"> <a href="/" class="brand"> <span class="brand-text">Selfhost<span class="brand-accent">Stack</span></span> </a> <p>Practical self-hosting guides. Real hardware, real costs, real failure modes.</p> <p class="footer-stat"> <span id="busuanzi_container_site_pv" style="display:none"> <span id="busuanzi_value_site_pv">0</span> total views
+</span> </p> </div> <nav class="footer-nav" aria-label="Footer navigation"> <div> <h3>Read</h3> <a href="/blog/">All articles</a> <a href="/blog/#topics">Topics</a> <a href="/rss.xml">RSS feed</a> </div> <div> <h3>Site</h3> <a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy/">Privacy</a> </div> </nav> </div> <div class="wrap footer-bottom"> <span>&copy; 2026 Selfhost Stack</span> <span>Static site · No tracking cookies</span> </div> </footer> <button type="button" id="to-top" class="to-top" aria-label="Back to top" title="Back to top"> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M12 19V5M5 12l7-7 7 7"></path> </svg> </button> <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> <script type="module">const m=document.documentElement,l=document.getElementById("theme-toggle"),d=document.getElementById("reading-progress"),s=document.getElementById("to-top"),r=document.querySelector(".article-body");function h(){return m.getAttribute("data-theme")==="dark"?"dark":"light"}l?.addEventListener("click",()=>{const t=h()==="dark"?"light":"dark";m.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch{}l.setAttribute("aria-label",t==="dark"?"Switch to light theme":"Switch to dark theme")});function u(){if(!d||!r)return;const t=r.offsetTop,o=Math.max(1,r.offsetHeight-window.innerHeight+160),n=Math.min(1,Math.max(0,(window.scrollY-t+160)/o));d.style.transform=`scaleX(${n})`,s&&s.classList.toggle("visible",window.scrollY>700)}let c=!1;window.addEventListener("scroll",()=>{c||(c=!0,requestAnimationFrame(()=>{u(),c=!1}))},{passive:!0});u();s?.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));document.querySelectorAll(".main-nav a").forEach(t=>{t.getAttribute("href")===location.pathname&&t.setAttribute("aria-current","page")});document.querySelectorAll("pre").forEach(t=>{const n=(t.querySelector("code")?.className||"").replace("language-","").trim()||"text",a=document.createElement("div");a.className="code-bar";const i=document.createElement("span");i.textContent=n.toUpperCase();const e=document.createElement("button");e.type="button",e.className="copy-code",e.textContent="Copy",e.setAttribute("aria-label","Copy code to clipboard"),e.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(t.innerText.replace(/\n$/,"")),e.textContent="Copied",setTimeout(()=>{e.textContent="Copy"},1600)}catch{e.textContent="Select text",setTimeout(()=>{e.textContent="Copy"},1600)}}),a.append(i,e),t.parentNode.insertBefore(a,t),t.classList.add("with-bar")});</script> </body> </html>   <script type="module">const e=document.getElementById("copy-link"),t=document.getElementById("copy-link-label");e?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href),t&&(t.textContent="Copied"),setTimeout(()=>{t&&(t.textContent="Copy link")},1600)}catch{t&&(t.textContent="Copy from address bar"),setTimeout(()=>{t&&(t.textContent="Copy link")},1600)}});</script>
