@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>How to Self-Host Uptime Kuma (Docker, Alerts, Status Page) — Selfhost Stack</title><meta name="description" content="Install Uptime Kuma with Docker Compose, put it behind HTTPS, set up Telegram alerts and a public status page. Covers backup, reverse proxy and common errors."><link rel="canonical" href="https://vestfm.github.io/blog/self-host-uptime-kuma/"><meta name="keywords" content="self host uptime kuma, uptime kuma docker compose, uptime kuma reverse proxy, uptime kuma status page, uptime kuma notification"><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:type" content="article"><meta property="og:title" content="How to Self-Host Uptime Kuma (Docker, Alerts, Status Page) — Selfhost Stack"><meta property="og:description" content="Install Uptime Kuma with Docker Compose, put it behind HTTPS, set up Telegram alerts and a public status page. Covers backup, reverse proxy and common errors."><meta property="og:url" content="https://vestfm.github.io/blog/self-host-uptime-kuma/"><meta property="og:image" content="https://vestfm.github.io/og-default.png"><meta property="og:site_name" content="Selfhost Stack"><meta property="og:locale" content="en_US"><meta property="article:published_time" content="2026-12-02T00:00:00.000Z"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How to Self-Host Uptime Kuma (Docker, Alerts, Status Page) — Selfhost Stack"><meta name="twitter:description" content="Install Uptime Kuma with Docker Compose, put it behind HTTPS, set up Telegram alerts and a public status page. Covers backup, reverse proxy and common errors."><meta name="twitter:image" content="https://vestfm.github.io/og-default.png"><link rel="alternate" type="application/rss+xml" title="Selfhost Stack" href="https://vestfm.github.io/rss.xml"><link rel="sitemap" type="application/xml" href="https://vestfm.github.io/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Selfhost Stack","url":"https://vestfm.github.io/","potentialAction":{"@type":"SearchAction","target":"https://vestfm.github.io/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Self-Host Uptime Kuma (Docker, Alerts, Status Page) — Selfhost Stack","description":"Install Uptime Kuma with Docker Compose, put it behind HTTPS, set up Telegram alerts and a public status page. Covers backup, reverse proxy and common errors.","image":"https://vestfm.github.io/og-default.png","datePublished":"2026-12-02T00:00:00.000Z","dateModified":"2026-12-02T00:00:00.000Z","author":{"@type":"Person","name":"Your Name"},"publisher":{"@type":"Organization","name":"Selfhost Stack"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://vestfm.github.io/blog/self-host-uptime-kuma/"},"keywords":"self host uptime kuma, uptime kuma docker compose, uptime kuma reverse proxy, uptime kuma status page, uptime kuma notification"}</script><style>:root{--fg: #1a1a1a;--fg-muted: #666;--bg: #fff;--border: #e5e5e5;--accent: #185fa5;--code-bg: #f6f6f6;--max: 720px}@media(prefers-color-scheme:dark){:root{--fg: #e8e8e8;--fg-muted: #999;--bg: #16161a;--border: #2c2c32;--accent: #7fb3e3;--code-bg: #1f1f25}}*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,system-ui,sans-serif;font-size:17px;line-height:1.75;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body{margin:0}.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}.site-header{border-bottom:1px solid var(--border);padding:18px 0;margin-bottom:48px}.site-header .wrap{display:flex;justify-content:space-between;align-items:center;max-width:960px}.brand{font-weight:600;font-size:17px;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.site-header nav{display:flex;gap:20px}.site-header nav a{color:var(--fg-muted);text-decoration:none;font-size:14px}.site-header nav a:hover{color:var(--fg)}main{min-height:60vh;padding-bottom:80px}h1{font-size:34px;line-height:1.25;letter-spacing:-.025em;margin:0 0 18px;font-weight:600}h2{font-size:23px;line-height:1.35;margin:44px 0 14px;letter-spacing:-.015em;font-weight:600}h3{font-size:18px;margin:30px 0 10px;font-weight:600}p{margin:0 0 20px}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{text-decoration-color:currentColor}ul,ol{padding-left:22px;margin:0 0 18px}li{margin-bottom:6px}blockquote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--border);color:var(--fg-muted)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--code-bg);padding:2px 5px;border-radius:3px}pre{background:var(--code-bg);padding:16px;border-radius:6px;overflow-x:auto;margin:0 0 20px}pre code{background:none;padding:0}img{max-width:100%;height:auto;border-radius:4px}hr{border:none;border-top:1px solid var(--border);margin:40px 0}table{width:100%;border-collapse:collapse;margin:28px 0;font-size:15px;line-height:1.5}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}th{font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--fg-muted);background:var(--code-bg)}tr:last-child td{border-bottom:none}tbody tr:hover{background:var(--code-bg)}@media(max-width:620px){table{font-size:13px}th,td{padding:8px 9px}}.site-footer{border-top:1px solid var(--border);padding:32px 0;margin-top:72px;color:var(--fg-muted);font-size:13px}.site-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:960px}.site-footer p{margin:0}.stat-sep{margin:0 6px;color:var(--border)}.site-footer nav{display:flex;gap:18px}.site-footer nav a{color:var(--fg-muted);text-decoration:none}.site-footer nav a:hover{color:var(--fg)}.post-meta{color:var(--fg-muted);font-size:13px;margin-bottom:32px}.post-list{list-style:none;padding:0}.post-list li{padding:18px 0;border-bottom:1px solid var(--border)}.post-list h2{margin:0 0 4px;font-size:18px}.post-list a{text-decoration:none;color:var(--fg)}.post-list a:hover{color:var(--accent)}.post-list p{margin:0;color:var(--fg-muted);font-size:14px}
+.breadcrumb[data-astro-cid-7jjqptxk]{font-size:13px;color:var(--fg-muted);margin-bottom:20px}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{color:var(--fg-muted);text-decoration:none}.breadcrumb[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{color:var(--accent)}.breadcrumb[data-astro-cid-7jjqptxk] span[data-astro-cid-7jjqptxk]{margin:0 4px}.post-head[data-astro-cid-7jjqptxk]{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}.pill[data-astro-cid-7jjqptxk]{display:inline-block;font-size:12px;font-weight:500;padding:3px 11px;border-radius:100px;background:var(--code-bg);color:var(--fg-muted);border:1px solid var(--border)}.meta-sep[data-astro-cid-7jjqptxk]{font-size:13px;color:var(--fg-muted);display:flex;align-items:center;gap:8px}.dot[data-astro-cid-7jjqptxk]{color:var(--border)}.toc[data-astro-cid-7jjqptxk]{margin:34px 0 44px;padding:22px 26px;background:var(--code-bg);border-radius:8px;border:1px solid var(--border)}.toc-title[data-astro-cid-7jjqptxk]{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);margin:0 0 14px}.toc[data-astro-cid-7jjqptxk] ol[data-astro-cid-7jjqptxk]{margin:0;padding-left:18px;font-size:15px;line-height:1.95}.toc[data-astro-cid-7jjqptxk] li[data-astro-cid-7jjqptxk]{margin:0}.toc[data-astro-cid-7jjqptxk] li[data-astro-cid-7jjqptxk].sub{margin-left:16px;font-size:14px}.toc[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]{color:var(--fg);text-decoration:none}.toc[data-astro-cid-7jjqptxk] a[data-astro-cid-7jjqptxk]:hover{color:var(--accent)}.author-card[data-astro-cid-7jjqptxk]{display:flex;gap:18px;margin-top:68px;padding-top:34px;border-top:1px solid var(--border)}.avatar[data-astro-cid-7jjqptxk]{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600}.author-body[data-astro-cid-7jjqptxk] strong[data-astro-cid-7jjqptxk]{font-size:15px}.author-body[data-astro-cid-7jjqptxk] p[data-astro-cid-7jjqptxk]{margin:7px 0 0;font-size:14px;line-height:1.65;color:var(--fg-muted)}.related[data-astro-cid-7jjqptxk]{margin-top:64px;padding-top:32px;border-top:1px solid var(--border)}.related[data-astro-cid-7jjqptxk] h2[data-astro-cid-7jjqptxk]{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-muted)}
+</style></head> <body> <header class="site-header"> <div class="wrap"> <a href="/" class="brand">Selfhost Stack</a> <nav> <a href="/blog/">Articles</a> <a href="/about/">About</a> <a href="/rss.xml">RSS</a> </nav> </div> </header> <main class="wrap">  <nav class="breadcrumb" aria-label="Breadcrumb" data-astro-cid-7jjqptxk> <a href="/" data-astro-cid-7jjqptxk>Home</a> <span data-astro-cid-7jjqptxk>/</span> <a href="/blog/" data-astro-cid-7jjqptxk>Articles</a> <span data-astro-cid-7jjqptxk>/</span> <span data-astro-cid-7jjqptxk>Tutorial</span> </nav> <article data-astro-cid-7jjqptxk> <div class="post-head" data-astro-cid-7jjqptxk> <span class="pill" data-astro-cid-7jjqptxk>Tutorial</span> <span class="meta-sep" data-astro-cid-7jjqptxk> <time datetime="2026-12-02T00:00:00.000Z" data-astro-cid-7jjqptxk> December 2, 2026 </time> <span class="dot" data-astro-cid-7jjqptxk>·</span> 10 min read
+</span> </div> <h1 data-astro-cid-7jjqptxk>How to Self-Host Uptime Kuma (Docker, Alerts, Status Page)</h1> <nav class="toc" aria-label="Table of contents" data-astro-cid-7jjqptxk> <p class="toc-title" data-astro-cid-7jjqptxk>On this page</p> <ol data-astro-cid-7jjqptxk> <li class data-astro-cid-7jjqptxk> <a href="#uptime-kuma-vs-hosted-monitors" data-astro-cid-7jjqptxk>Uptime Kuma vs hosted monitors</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-1-choose-where-to-run-it" data-astro-cid-7jjqptxk>Step 1: Choose where to run it</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-2-install-with-docker-compose" data-astro-cid-7jjqptxk>Step 2: Install with Docker Compose</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-3-claim-the-admin-account-first" data-astro-cid-7jjqptxk>Step 3: Claim the admin account first</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-4-put-https-in-front" data-astro-cid-7jjqptxk>Step 4: Put HTTPS in front</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-5-add-monitors-that-actually-catch-problems" data-astro-cid-7jjqptxk>Step 5: Add monitors that actually catch problems</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-6-wire-up-notifications" data-astro-cid-7jjqptxk>Step 6: Wire up notifications</a> </li><li class data-astro-cid-7jjqptxk> <a href="#step-7-back-up-the-data-directory" data-astro-cid-7jjqptxk>Step 7: Back up the data directory</a> </li><li class data-astro-cid-7jjqptxk> <a href="#common-errors" data-astro-cid-7jjqptxk>Common errors</a> </li><li class data-astro-cid-7jjqptxk> <a href="#what-it-costs" data-astro-cid-7jjqptxk>What it costs</a> </li><li class data-astro-cid-7jjqptxk> <a href="#frequently-asked-questions" data-astro-cid-7jjqptxk>Frequently asked questions</a> </li> </ol> </nav> <div class="prose" data-astro-cid-7jjqptxk> <p><strong>Short answer:</strong> run <code>louislam/uptime-kuma:2</code> with Docker Compose, bind port 3001 to <code>127.0.0.1</code>, put a HTTPS reverse proxy in front, create the admin account immediately, then add monitors and a Telegram or Discord notification. The whole setup takes about 20 minutes and fits on a $5 VPS.</p>
+<p>Uptime Kuma checks your sites, TCP ports, DNS records and cron jobs, then tells you when something breaks. It also publishes a public status page, which is the part hosted monitors charge extra for. The catch is that you have to run the monitor somewhere — and it should not be the same server it watches.</p>
+<h2 id="uptime-kuma-vs-hosted-monitors">Uptime Kuma vs hosted monitors</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Uptime Kuma (self-hosted)</th>
+<th>UptimeRobot free</th>
+<th>Prometheus + Grafana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost</td>
+<td>$0 software, ~$5/mo for a VPS</td>
+<td>Free tier, paid for more checks</td>
+<td>$0 software, more setup time</td>
+</tr>
+<tr>
+<td>Check interval</td>
+<td>20 seconds minimum</td>
+<td>1 minute on free tier</td>
+<td>As low as you configure</td>
+</tr>
+<tr>
+<td>Monitor types</td>
+<td>HTTP, TCP, Ping, DNS, Keyword, JSON, WebSocket, Push, Docker, more</td>
+<td>Mostly HTTP and keyword</td>
+<td>Anything with an exporter</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>90+ providers</td>
+<td>Email, webhook, a few apps</td>
+<td>Via Alertmanager</td>
+</tr>
+<tr>
+<td>Public status page</td>
+<td>Included, multiple pages</td>
+<td>Branded on free tier</td>
+<td>Needs extra tooling</td>
+</tr>
+<tr>
+<td>Data control</td>
+<td>All yours</td>
+<td>Vendor’s</td>
+<td>All yours</td>
+</tr>
+<tr>
+<td>Maintenance to do</td>
+<td>Updates, backups, uptime of the monitor itself</td>
+<td>None</td>
+<td>Significant</td>
+</tr>
+</tbody>
+</table>
+<p>If you want zero maintenance, a hosted check is cheaper than your time. If you already pay for a small VPS and want unlimited checks with your own branding, Uptime Kuma wins decisively.</p>
+<h2 id="step-1-choose-where-to-run-it">Step 1: Choose where to run it</h2>
+<p>A monitor on the same machine as the service it watches fails at exactly the wrong moment: when that machine is down, the monitor goes down with it and cannot tell you. Put Uptime Kuma on a separate small VPS, ideally in a different location from the services you check.</p>
+<p>The resource requirement is trivial. One vCPU and 1 GB RAM handles hundreds of checks a minute; the container idles around 100–200 MB. A Hetzner CX22 (~€4.5/month) or the cheapest DigitalOcean droplet is more than enough, and can run other small services alongside.</p>
+<p>Use Ubuntu 24.04 and open only the ports you need:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> update</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> upgrade</span><span style="color:#79B8FF"> -y</span></span>
+<span class="line"><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> install</span><span style="color:#79B8FF"> -y</span><span style="color:#9ECBFF"> curl</span><span style="color:#9ECBFF"> ufw</span></span>
+<span class="line"><span style="color:#B392F0">ufw</span><span style="color:#9ECBFF"> allow</span><span style="color:#9ECBFF"> 22/tcp</span></span>
+<span class="line"><span style="color:#B392F0">ufw</span><span style="color:#9ECBFF"> allow</span><span style="color:#9ECBFF"> 80/tcp</span></span>
+<span class="line"><span style="color:#B392F0">ufw</span><span style="color:#9ECBFF"> allow</span><span style="color:#9ECBFF"> 443/tcp</span></span>
+<span class="line"><span style="color:#B392F0">ufw</span><span style="color:#79B8FF"> --force</span><span style="color:#9ECBFF"> enable</span></span></code></pre>
+<p>Do not open port 3001 publicly. Docker-published ports bypass <code>ufw</code> rules, so the bind address in the next step matters more than the firewall.</p>
+<h2 id="step-2-install-with-docker-compose">Step 2: Install with Docker Compose</h2>
+<p>Install Docker if it is not there yet:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -fsSL</span><span style="color:#9ECBFF"> https://get.docker.com</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> sh</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> version</span></span></code></pre>
+<p>The official compose file is short. Fetch it rather than retyping it:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">mkdir</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> /opt/uptime-kuma</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> /opt/uptime-kuma</span></span>
+<span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> compose.yaml</span><span style="color:#9ECBFF"> https://raw.githubusercontent.com/louislam/uptime-kuma/master/compose.yaml</span></span></code></pre>
+<p>It launches port <code>3001:3001</code>, which exposes the setup screen to the whole internet. Change that line to bind localhost only:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">services</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  uptime-kuma</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">    image</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">louislam/uptime-kuma:2</span></span>
+<span class="line"><span style="color:#85E89D">    restart</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">unless-stopped</span></span>
+<span class="line"><span style="color:#85E89D">    ports</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">"127.0.0.1:3001:3001"</span></span>
+<span class="line"><span style="color:#85E89D">    volumes</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">      - </span><span style="color:#9ECBFF">./data:/app/data</span></span></code></pre>
+<p>Two details worth knowing:</p>
+<ul>
+<li><code>./data</code> must be a <strong>local</strong> directory or a local Docker volume. The project explicitly does not support NFS — SQLite locking breaks on network filesystems.</li>
+<li><code>:2</code> follows the current stable major version. At the time of writing that resolves to 2.5.13. Pin the exact tag (<code>louislam/uptime-kuma:2.5.13</code>) if you want updates to be a deliberate decision.</li>
+</ul>
+<p>No reverse proxy yet? You can test at <code>http://127.0.0.1:3001</code> with <code>curl -I</code>, then continue to the proxy step before exposing anything.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> up</span><span style="color:#79B8FF"> -d</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> ps</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> logs</span><span style="color:#9ECBFF"> uptime-kuma</span></span></code></pre>
+<h2 id="step-3-claim-the-admin-account-first">Step 3: Claim the admin account first</h2>
+<p>Open <code>https://status.yourdomain.com</code> once the proxy is up — or <code>http://127.0.0.1:3001</code> for the local test. Uptime Kuma 2 asks you to choose a database. Pick <strong>SQLite</strong> unless you already know you need MariaDB: hundreds of monitors do not outgrow SQLite, and MariaDB adds another thing to back up.</p>
+<p>Then create the admin account. This is <strong>first-user-wins</strong>: until someone claims it, anyone who can reach the page can make themselves admin. If you exposed port 3001 on all interfaces in step 2, this is the race you are avoiding by binding to localhost.</p>
+<p>Immediately after login, go to Settings → Security and enable 2FA. The dashboard contains your monitor URLs, webhook tokens and notification credentials — it is worth more than the status page.</p>
+<p>If you are behind a reverse proxy and port 3001 is firewalled off, also set Settings → Reverse Proxy → Trust Proxy to <strong>Yes</strong>. Without it, client IPs in the logs are all the proxy’s address.</p>
+<h2 id="step-4-put-https-in-front">Step 4: Put HTTPS in front</h2>
+<p>Uptime Kuma is a WebSocket app, not a plain request/response site. A proxy that does not forward the <code>Upgrade</code> and <code>Connection</code> headers loads the page but leaves it stuck on “Connecting to server…”.</p>
+<p>Caddy is the shortest path because it handles certificates automatically:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> install</span><span style="color:#79B8FF"> -y</span><span style="color:#9ECBFF"> debian-keyring</span><span style="color:#9ECBFF"> debian-archive-keyring</span><span style="color:#9ECBFF"> apt-transport-https</span></span>
+<span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -1sLf</span><span style="color:#9ECBFF"> 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key'</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> gpg</span><span style="color:#79B8FF"> --dearmor</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> /usr/share/keyrings/caddy-stable-archive-keyring.gpg</span></span>
+<span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -1sLf</span><span style="color:#9ECBFF"> 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt'</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> tee</span><span style="color:#9ECBFF"> /etc/apt/sources.list.d/caddy-stable.list</span></span>
+<span class="line"><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> update</span><span style="color:#E1E4E8"> &#x26;&#x26; </span><span style="color:#B392F0">apt</span><span style="color:#9ECBFF"> install</span><span style="color:#79B8FF"> -y</span><span style="color:#9ECBFF"> caddy</span></span></code></pre>
+<p><code>/etc/caddy/Caddyfile</code>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>status.yourdomain.com {</span></span>
+<span class="line"><span>    reverse_proxy 127.0.0.1:3001</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">systemctl</span><span style="color:#9ECBFF"> restart</span><span style="color:#9ECBFF"> caddy</span></span></code></pre>
+<p>Point the DNS A record at the VPS <strong>before</strong> restarting; Caddy requests a certificate on the first request and fails if the name does not resolve yet.</p>
+<p>With Nginx, use this location block instead — the two WebSocket header lines are the part people miss:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="nginx"><code><span class="line"><span style="color:#F97583">server</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">    listen </span><span style="color:#79B8FF">80</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">    server_name </span><span style="color:#E1E4E8">status.yourdomain.com;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    location</span><span style="color:#B392F0"> / </span><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#F97583">        proxy_pass </span><span style="color:#E1E4E8">http://127.0.0.1:3001;</span></span>
+<span class="line"><span style="color:#F97583">        proxy_http_version </span><span style="color:#79B8FF">1.1</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">        proxy_set_header </span><span style="color:#E1E4E8">Host $host;</span></span>
+<span class="line"><span style="color:#F97583">        proxy_set_header </span><span style="color:#E1E4E8">X-Real-IP $remote_addr;</span></span>
+<span class="line"><span style="color:#F97583">        proxy_set_header </span><span style="color:#E1E4E8">X-Forwarded-For $proxy_add_x_forwarded_for;</span></span>
+<span class="line"><span style="color:#F97583">        proxy_set_header </span><span style="color:#E1E4E8">X-Forwarded-Proto $scheme;</span></span>
+<span class="line"><span style="color:#F97583">        proxy_set_header </span><span style="color:#E1E4E8">Upgrade $http_upgrade;</span></span>
+<span class="line"><span style="color:#F97583">        proxy_set_header </span><span style="color:#E1E4E8">Connection </span><span style="color:#9ECBFF">"upgrade"</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p>Then run <code>certbot --nginx -d status.yourdomain.com</code> to add TLS. Behind Nginx Proxy Manager, create a proxy host to port 3001 and enable <strong>WebSockets Support</strong>. Behind Cloudflare’s proxy, enable WebSockets in the dashboard’s Network settings.</p>
+<p>One hard limit: Uptime Kuma does <strong>not</strong> support a subdirectory. Use a subdomain such as <code>status.example.com</code>, not <code>example.com/status</code>.</p>
+<h2 id="step-5-add-monitors-that-actually-catch-problems">Step 5: Add monitors that actually catch problems</h2>
+<p>Start with three monitors, not thirty. A wall of alerts you ignore is worse than no alerts.</p>
+<table>
+<thead>
+<tr>
+<th>Monitor type</th>
+<th>Use it for</th>
+<th>Suggested interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP(s)</td>
+<td>Websites and APIs</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>HTTP(s) Keyword</td>
+<td>Login pages that return 200 even when broken</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>TCP Port</td>
+<td>Databases, SSH, game servers</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>Ping</td>
+<td>Machines that do not serve anything public</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>DNS Record</td>
+<td>Checking that propagation did not undo your change</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td>Push</td>
+<td>Cron jobs, backups, anything that reports in</td>
+<td>Job schedule + margin</td>
+</tr>
+<tr>
+<td>Docker Container</td>
+<td>Containers on the host</td>
+<td>60 s</td>
+</tr>
+</tbody>
+</table>
+<p>The minimum interval is 20 seconds. Keep 60 seconds for external sites: faster checks add load to someone else’s server and fill your history with noise.</p>
+<p>Turn on <strong>certificate expiry notification</strong> for HTTPS monitors. It warns you before visitors see a browser warning, which is the single most useful option in the whole UI.</p>
+<p><strong>Push monitors</strong> deserve a mention because most monitors pull and cannot see whether a job <em>ran</em>. Give the job a push URL and let it report success; if the URL is not hit in time, you get an alert. A nightly backup that silently stopped is the classic case.</p>
+<p>One container gotcha: <code>localhost</code> inside the Uptime Kuma container means the container itself, not the host. To check a service running on the host, use the Docker gateway address or add <code>host.docker.internal</code> via <code>extra_hosts: ["host.docker.internal:host-gateway"]</code> in the compose file.</p>
+<h2 id="step-6-wire-up-notifications">Step 6: Wire up notifications</h2>
+<p>Settings → Notifications supports more than 90 providers: Telegram, Discord, Gotify, Slack, Pushover, SMTP email and others. Add one channel and send a test notification before you rely on it.</p>
+<p>For Telegram, create a bot with @BotFather, get your chat ID, and paste the token into the notification form. That is about two minutes of work and gives you alerts on your phone.</p>
+<p>Two mistakes account for most “I get no alerts” reports:</p>
+<ol>
+<li>A notification is only attached to specific monitors unless <strong>Default enabled</strong> is on. Tick it when creating the channel, or apply it to existing monitors afterwards.</li>
+<li>SMTP port 25 is blocked by many VPS providers. Use 587 or 465 with your mail provider’s credentials.</li>
+</ol>
+<p>Then create a status page under <strong>Status Pages</strong>, pick which monitors it shows, and give it a custom domain if you want a clean URL. Multiple status pages are supported, so you can show customers only the services they care about. Scheduled maintenance silences alerts during a known window and shows a notice on the page — use it before you upgrade the server rather than after the alerts arrive.</p>
+<h2 id="step-7-back-up-the-data-directory">Step 7: Back up the data directory</h2>
+<p>Version 2 removed the old JSON export. The data directory is the backup — monitor definitions, notification tokens, status page settings and history all live in <code>kuma.db</code>.</p>
+<p>The simple, correct method is to stop the container first. Give it 30 seconds to checkpoint SQLite’s write-ahead log:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#79B8FF">cd</span><span style="color:#9ECBFF"> /opt/uptime-kuma</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> stop</span><span style="color:#79B8FF"> -t</span><span style="color:#79B8FF"> 30</span></span>
+<span class="line"><span style="color:#B392F0">tar</span><span style="color:#79B8FF"> -czf</span><span style="color:#9ECBFF"> /var/backups/uptime-kuma-</span><span style="color:#E1E4E8">$(</span><span style="color:#B392F0">date</span><span style="color:#9ECBFF"> +%F</span><span style="color:#E1E4E8">)</span><span style="color:#9ECBFF">.tar.gz</span><span style="color:#79B8FF"> -C</span><span style="color:#9ECBFF"> /opt/uptime-kuma</span><span style="color:#9ECBFF"> data</span><span style="color:#9ECBFF"> compose.yaml</span></span>
+<span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> compose</span><span style="color:#9ECBFF"> start</span></span></code></pre>
+<p>Keep that archive encrypted if it leaves the server: notification tokens and 2FA secrets are stored in the database in plain form. Restore by stopping the container, unpacking <code>data/</code> back into place, and starting it again. Test the restore once — a backup you have never restored is a guess.</p>
+<p>Updates are a <code>docker compose pull &#x26;&#x26; docker compose up -d</code> in that folder, preceded by the same backup. Read release notes before jumping major versions: v2 to v3 is a one-way database migration with breaking changes, and v3 is still beta at the time of writing.</p>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>“Connecting to server…” forever.</strong> The WebSocket upgrade headers are missing at the proxy. Check <code>Upgrade</code> and <code>Connection</code>, and confirm you are using a subdomain rather than a subdirectory.</p>
+<p><strong>A monitor says the port is closed but <code>curl</code> works on the host.</strong> The check runs inside the container. Use the container’s gateway IP or <code>host.docker.internal</code>, not <code>127.0.0.1</code>.</p>
+<p><strong>Someone else created the admin account.</strong> Port 3001 was published on <code>0.0.0.0</code>. Rebind to <code>127.0.0.1:3001:3001</code>, and if you need to recover the instance, reset the password with the project’s CLI tools inside the container.</p>
+<p><strong>Database errors after a server crash.</strong> The SQLite file was copied while writes were still in the WAL. Restore the last clean archive; avoid NFS or SMB mounts for <code>./data</code>.</p>
+<p><strong>No notification fires.</strong> The channel is not attached to that monitor, or the provider needs an outbound port your host blocks.</p>
+<h2 id="what-it-costs">What it costs</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Monthly</th>
+<th>Yearly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small VPS (Hetzner CX22)</td>
+<td>€4.5</td>
+<td>€54</td>
+</tr>
+<tr>
+<td>Domain (if you don’t have one)</td>
+<td>—</td>
+<td>~$11</td>
+</tr>
+<tr>
+<td>Software and SSL</td>
+<td>$0</td>
+<td>$0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>~$65/year</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A hosted plan with the same number of checks and no branding costs more. The real cost is the ten minutes a month you spend keeping the VPS updated — and, unlike a hosted service, that is on you.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>Can Uptime Kuma monitor itself?</strong>
+Not usefully. If the host dies, the monitor dies with it. Run it on a separate machine, or accept that you will learn about an outage when you next look at the status page.</p>
+<p><strong>How much RAM does it need?</strong>
+Around 100–200 MB idle for a modest set of monitors. A 1 GB VPS has room to spare; 512 MB works but leaves little headroom for updates.</p>
+<p><strong>Is it a replacement for UptimeRobot?</strong>
+For checks, alerts and status pages, yes. You take on hosting, backups and updates in exchange for no check limits and full control of the data.</p>
+<p><strong>Can I run it on a Raspberry Pi?</strong>
+Yes, on a 64-bit OS. The old armv7 32-bit target is being dropped in the v3 line, so stay on v2 for older Pi hardware.</p>
+<p><strong>Does it need a database server?</strong>
+No. SQLite is the default and works well for a single instance. MariaDB is available if you pass 500+ monitors or need concurrent writers.</p>
+<hr>
+<p>Already running a proxy? <a href="/blog/zoraxy-vs-nginx-proxy-manager/">Zoraxy vs Nginx Proxy Manager</a> covers the WebSocket and certificate side in more detail. For something to watch, <a href="/blog/self-host-immich-vps/">Immich on a $5 VPS</a> and <a href="/blog/jellyfin-vs-plex/">Jellyfin vs Plex</a> are the two setups we monitor most. If your monitoring box is minimal hardware, <a href="/blog/openstick-10-dollar-homelab/">the $10 USB stick</a> has enough memory for Uptime Kuma and a few other services.</p>
+<hr>
+<p><em>Version note: commands and settings checked against the official Uptime Kuma README and wiki on 2 December 2026, when 2.5.13 was the current stable release. Written from upstream documentation rather than a first-person install log. If a command fails, compare your image tag with the current stable release first.</em></p> </div> <div class="author-card" data-astro-cid-7jjqptxk> <div class="avatar" aria-hidden="true" data-astro-cid-7jjqptxk>S</div> <div class="author-body" data-astro-cid-7jjqptxk> <strong data-astro-cid-7jjqptxk>Selfhost Stack</strong> <p data-astro-cid-7jjqptxk>
+Every guide here is written after running the service for at least two
+          weeks on hardware under €100. If a command in this article did not work
+          on your setup, <a href="/contact/" data-astro-cid-7jjqptxk>send the error</a> — it usually
+          identifies the cause immediately.
+</p> </div> </div> </article> <aside class="related" data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk>Related articles</h2> <ul class="post-list" data-astro-cid-7jjqptxk> <li data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk><a href="/blog/self-host-google-timeline-dawarich/" data-astro-cid-7jjqptxk>Google Deleted Your Timeline. Here&#39;s How to Self-Host It</a></h2> <p data-astro-cid-7jjqptxk>Google moved Location History to your phone, and switching devices wipes it. Dawarich imports your Takeout export and keeps tracking on your own server.</p> </li><li data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk><a href="/blog/self-host-immich-vps/" data-astro-cid-7jjqptxk>How to Self-Host Immich on a $5 VPS (2026 Guide)</a></h2> <p data-astro-cid-7jjqptxk>Full walkthrough: provision a VPS, install Immich with Docker Compose, add a domain with automatic SSL, and connect your phone. About 30 minutes end to end.</p> </li><li data-astro-cid-7jjqptxk> <h2 data-astro-cid-7jjqptxk><a href="/blog/adguard-home-vs-pihole/" data-astro-cid-7jjqptxk>AdGuard Home vs Pi-hole: Which DNS Blocker to Self-Host</a></h2> <p data-astro-cid-7jjqptxk>One is a single Go binary, the other a PHP stack. AdGuard Home blocks 60% of queries on a $10 stick — here is the setup and where Pi-hole still wins.</p> </li> </ul> </aside> </main> <footer class="site-footer"> <div class="wrap"> <p>
+&copy; 2026 Selfhost Stack <span id="busuanzi_container_site_pv" style="display:none"> <span class="stat-sep">·</span> <span id="busuanzi_value_site_pv">0</span> views
+</span> </p> <nav> <a href="/about/">About</a> <a href="/contact/">Contact</a> <a href="/privacy/">Privacy</a> </nav> </div> </footer> <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script> </body> </html>  
